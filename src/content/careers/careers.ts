@@ -274,4 +274,19 @@ export const Careers: Career[] = [
 
         category: "professional",
     },
+    {
+        title: "Faculty of Engineering Dean's Honours List",
+        employer: "UNSW Sydney",
+        start: "2024",
+        end: "2025",
+        summary:
+            "Recognised on the UNSW Faculty of Engineering Dean's Honours List across multiple years for strong academic performance.",
+        coverImage: "/unswengineering-logo.jpg",
+        tags: ["Academic Achievement", "Engineering", "Dean's Honours List", "UNSW"],
+        points: [
+            "Recognised in 2024 and 2025 for high academic performance.",
+            "Balanced strong academic results with technical projects, leadership roles, and community involvement.",
+        ],
+        category: "awards",
+    },
 ];

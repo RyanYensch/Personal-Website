@@ -9,6 +9,7 @@ const SECTION_ORDER: CareerCategory[] = [
     "education",
     "leadership",
     "professional",
+    "awards",
 ];
 
 const SECTION_TITLES: Record<CareerCategory, string> = {
@@ -16,6 +17,7 @@ const SECTION_TITLES: Record<CareerCategory, string> = {
     education: "Education",
     leadership: "Leadership & Community",
     professional: "Professional Development",
+    awards: "Awards & Achievements",
 };
 
 export default function CareerPage() {
@@ -55,6 +57,7 @@ function groupByCategory(items: Career[]): Record<CareerCategory, Career[]> {
         education: [],
         leadership: [],
         professional: [],
+        awards: [],
     };
 
     for (const item of items) {

@@ -2,7 +2,8 @@ export type CareerCategory =
     | "work"
     | "education"
     | "leadership"
-    | "professional";
+    | "professional"
+    | "awards";
 
 export type Career = {
     title: string;
