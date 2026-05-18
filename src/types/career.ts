@@ -1,4 +1,8 @@
-export type CareerCategory = "work" | "education" | "volunteering";
+export type CareerCategory =
+    | "work"
+    | "education"
+    | "leadership"
+    | "professional";
 
 export type Career = {
     title: string;

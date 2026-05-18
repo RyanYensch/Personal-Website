@@ -170,7 +170,7 @@ export const Careers: Career[] = [
             "Collaborated across teams to shape product roadmap.",
             "Reviewed code contributions.",
         ],
-        category: "volunteering",
+        category: "leadership",
     },
 
     {
@@ -186,7 +186,7 @@ export const Careers: Career[] = [
             "Co-organised monthly Clash Royale tournaments with structured brackets and scoring.",
             "Collaborated with other student groups to increase cross-community involvement.",
         ],
-        category: "volunteering",
+        category: "leadership",
     },
 
     {
@@ -204,7 +204,7 @@ export const Careers: Career[] = [
             "Engaged in cross-team communication to integrate backend API changes.",
             "Built a website scraper to discover new study spaces across the UNSW campus."
         ],
-        category: "volunteering",
+        category: "leadership",
     },
 
     {
@@ -223,7 +223,7 @@ export const Careers: Career[] = [
             "Gained proficiency in TypeScript, React and Express",
             "Built a web app for a group to decide where and when to eat (When2Eat).",
         ],
-        category: "volunteering",
+        category: "leadership",
     },
 
     {
@@ -234,12 +234,44 @@ export const Careers: Career[] = [
         summary:
             "Volunteered with eReuse team to refurbish old hardware for donation.",
         coverImage: "/ereuse-logo.png",
-        tags: ["Technology", "Volunteering", "Hardware", "Teamwork"],
+        tags: ["Technology", "leadership", "Hardware", "Teamwork"],
         points: [
             "Assisted in testing and refurbishing donated technology.",
             "Worked within a volunteer team to perform technical tasks.",
             "Helped promote eReuse initiative within student community.",
         ],
-        category: "volunteering",
+        category: "leadership",
+    },
+    {
+        title: "Optiver FutureFocus Program",
+        employer: "Optiver",
+        start: "May 2026",
+        end: "May 2026",
+        summary:
+            "Selected to participate in Optiver FutureFocus, a technical program exploring options trading, market making, low-latency systems, and the role of technology in modern trading.",
+
+        coverImage: "/optiver-logo.svg",
+
+        tags: [
+            "Trading",
+            "Systems Design",
+            "Python",
+            "Data Structures",
+            "Low Latency",
+            "Quantitative Finance"
+        ],
+
+        points: [
+            "Learned about options trading, market making, and how technology is used in modern trading environments.",
+            "Explored trading infrastructure concepts including FPGAs, automated traders, exchange systems, and optimisation under latency constraints.",
+            "Built burst control for a simulated trading system to prevent excessive requests being sent across multiple automated traders.",
+            "Worked in a pair to design and implement an end-to-end exchange system in Python over two days.",
+            "Designed core exchange components including TCP communication, user authentication, an order book, an info book, a risk system, and exchange logic.",
+            "Considered race conditions and reliability issues when designing interactions between traders, the exchange, and shared system state.",
+            "Focused on efficient data structures, ensuring exchange actions were worst-case O(log n), with most operations designed to run in O(1).",
+            "Solved mathematical and strategic problem-solving games related to trading, probability, and decision-making.",
+        ],
+
+        category: "professional",
     },
 ];

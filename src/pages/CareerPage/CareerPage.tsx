@@ -4,12 +4,18 @@ import GlassCard from "../../components/GlassCard/GlassCard";
 import { Careers } from "../../content/careers/careers";
 import "./CareerPage.css";
 
-const SECTION_ORDER: CareerCategory[] = ["work", "education", "volunteering"];
+const SECTION_ORDER: CareerCategory[] = [
+    "work",
+    "education",
+    "leadership",
+    "professional",
+];
 
 const SECTION_TITLES: Record<CareerCategory, string> = {
-    work: "Employment",
-    volunteering: "Societies & Volunteering",
+    work: "Work Experience",
     education: "Education",
+    leadership: "Leadership & Community",
+    professional: "Professional Development",
 };
 
 export default function CareerPage() {
@@ -46,8 +52,9 @@ export default function CareerPage() {
 function groupByCategory(items: Career[]): Record<CareerCategory, Career[]> {
     const out: Record<CareerCategory, Career[]> = {
         work: [],
-        volunteering: [],
         education: [],
+        leadership: [],
+        professional: [],
     };
 
     for (const item of items) {
