@@ -234,4 +234,34 @@ export const courses: Course[] = [
         description:
             "Control theory, stability analysis, and controller design. Implemented feedback systems using mathematical modelling and simulation tools.",
     },
+    {
+        year: 2026,
+        term: 2,
+        currentlyTaking: true,
+        code: "COMP3121",
+        name: "Algorithm Design and Analysis",
+        unswUrl: "https://www.handbook.unsw.edu.au/undergraduate/courses/current/COMP3121",
+        description:
+            "Advanced algorithmic techniques, complexity analysis, and problem solving. Studied graph algorithms, dynamic programming, greedy methods, and computational efficiency.",
+    },
+    {
+        year: 2026,
+        term: 2,
+        currentlyTaking: true,
+        code: "MTRN3100",
+        name: "Robot Design",
+        unswUrl: "https://www.handbook.unsw.edu.au/undergraduate/courses/current/MTRN3100",
+        description:
+            "Robotic system design integrating mechanical, electrical, and software components. Focused on embedded systems, sensing, actuation, and autonomous behaviour.",
+    },
+    {
+        year: 2026,
+        term: 2,
+        currentlyTaking: true,
+        code: "COMP3331",
+        name: "Computer Networks and Applications",
+        unswUrl: "https://www.handbook.unsw.edu.au/undergraduate/courses/current/COMP3331",
+        description:
+            "Network protocols, Internet architecture, and distributed communication systems. Explored transport, routing, congestion control, and practical network programming.",
+    },
 ];
