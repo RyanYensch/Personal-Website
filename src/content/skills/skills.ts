@@ -8,8 +8,8 @@ export type Skills = {
 export const skills: Skills = {
     "Languages": [
         "Python",
-        "JavaScript",
         "TypeScript",
+        "JavaScript",
         "Java",
         "C",
         "C++",
@@ -25,7 +25,10 @@ export const skills: Skills = {
         "Node.js",
         "Express",
         "Vite",
-        "REST APIs"
+        "Plasmo",
+        "Tkinter",
+        "REST APIs",
+        "GraphQL"
     ],
 
     "Cybersecurity": [
@@ -33,7 +36,8 @@ export const skills: Skills = {
         "Web Security Testing",
         "Capture The Flag (CTF)",
         "HTTP Protocol Analysis",
-        "Basic Vulnerability Exploitation"
+        "Authentication Systems",
+        "Reverse Engineering"
     ],
 
     "Tools & Systems": [
@@ -42,12 +46,19 @@ export const skills: Skills = {
         "Linux",
         "Docker",
         "CI/CD",
-        "API Development",
+        "Jest",
+        "MQTT",
+        "Mosquitto",
+        "Node-RED",
+        "Raspberry Pi",
+        "Arduino",
+        "ESP32",
         "FPGA Development",
         "Vivado",
-        "Arduino",
         "Digital Logic Design",
-        "Microcontrollers",
-        "Hardware Debugging"
+        "TCP Networking",
+        "QLab",
+        "Hardware Debugging",
+        "Soldering"
     ]
 };
