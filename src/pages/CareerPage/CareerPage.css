@@ -202,3 +202,24 @@
         left: -0.65rem;
     }
 }
+
+
+.career-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+}
+
+.career-link {
+    text-decoration: none;
+    color: var(--text-0);
+    padding: 0.45rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+}
+
+.career-link:hover {
+    box-shadow: var(--glow-cyan);
+}

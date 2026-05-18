@@ -106,6 +106,21 @@ function getCareerCard(career: Career): JSX.Element {
                         </GlassCard>
                     ))}
                 </div>
+
+                {career.links && (
+                    <div className="career-links">
+                        {career.links.official && (
+                            <a
+                                href={career.links.official}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="career-link"
+                            >
+                                Official listing
+                            </a>
+                        )}
+                    </div>
+                )}
             </div>
         </GlassCard>
     );

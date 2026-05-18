@@ -287,6 +287,9 @@ export const Careers: Career[] = [
             "Recognised in 2024 and 2025 for high academic performance.",
             "Balanced strong academic results with technical projects, leadership roles, and community involvement.",
         ],
+        links: {
+            official: "https://www.unsw.edu.au/engineering/student-life/prizes-awards/deans-honours-list-deans-award-recipients-archive",
+        },
         category: "awards",
     },
 ];

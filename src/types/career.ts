@@ -15,4 +15,9 @@ export type Career = {
     tags: string[];
     points: string[];
     category: CareerCategory;
+    links?: {
+        official?: string;
+        certificate?: string;
+        related?: string;
+    };
 };
