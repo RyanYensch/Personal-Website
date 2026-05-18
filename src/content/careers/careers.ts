@@ -2,6 +2,28 @@ import type { Career } from "../../types/career";
 
 export const Careers: Career[] = [
     {
+        title: "Junior Programmer / Technical Build Technician",
+        employer: "Labyrinth Escape Rooms",
+        start: "April 2026",
+        end: "Present",
+        summary:
+            "Technical creative role building and maintaining escape room systems, combining embedded hardware, IoT infrastructure, electronics, networking, theatre control software, and frontend tools for gamemaster operation.",
+        coverImage: "/labyrinth-logo.png",
+        tags: ["Embedded Systems", "Arduino", "Raspberry Pi", "MQTT", "Node-RED", "Frontend Development"],
+        points: [
+            "Designed electrical components and control systems for interactive escape room puzzles.",
+            "Developed system architectures for new escape room infrastructure using Raspberry Pi, Arduino, and ESP-based devices.",
+            "Integrated IoT communication systems using Mosquitto MQTT brokers for real-time puzzle and device coordination.",
+            "Built and maintained Node-RED flows to manage puzzle logic, event automation, and gamemaster interactions.",
+            "Integrated room systems with QLab theatre software for synchronised lighting, sound, and show-control effects.",
+            "Developed frontend tools and dashboards for gamemaster monitoring and live control of room systems.",
+            "Diagnosed and repaired existing puzzles, embedded devices, wiring, and interactive control systems.",
+            "Performed soldering, hardware assembly, and prototyping for custom electronic puzzle components.",
+            "Worked across networking, C/C++, microcontrollers, and live-system reliability constraints to deliver robust player experiences.",
+        ],
+        category: "work",
+    },
+    {
         title: "eReuse Officer",
         employer: "Arc - UNSW Student Life",
         start: "December 2024",
