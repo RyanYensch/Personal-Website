@@ -1,5 +1,6 @@
 import type { Project } from "../../types/projects";
 import { Physics3D } from "./3dPhysics";
+import { EReuseHacks2026 } from "./browserAiDetector";
 import { CodingEscapeRoom } from "./codingEscapeRoom";
 import { CSGOSecurityProject } from "./csgoSecurity";
 import { DiscordBot } from "./discordBot";
@@ -18,6 +19,7 @@ export const projects: Project[] = [
     DiscordBot,
     FreeRooms,
     FreeRoomsScrapers,
+    EReuseHacks2026,
     Toohak,
     DungeonMania,
     CSGOSecurityProject,
