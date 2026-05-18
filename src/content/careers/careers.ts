@@ -134,7 +134,7 @@ export const Careers: Career[] = [
     },
 
     {
-        title: "FreeRooms Web Director",
+        title: "Freerooms Web Director",
         employer: "UNSW Software Development Society (DevSoc)",
         start: "November 2025",
         end: "Present",
@@ -154,8 +154,8 @@ export const Careers: Career[] = [
     {
         title: "Clash Royale Events Subcommittee Member",
         employer: "UNSW Clash Royale Society",
-        start: "January 2025",
-        end: "Present",
+        start: "January 2026",
+        end: "May 2026",
         summary:
             "Organised and executed Clash Royale gaming events for the UNSW student community, fostering engagement, competition and collaborative play.",
         coverImage: "/clash-royale-society.png",
