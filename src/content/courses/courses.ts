@@ -207,30 +207,33 @@ export const courses: Course[] = [
     {
         year: 2026,
         term: 1,
-        currentlyTaking: true,
         code: "COMP6443",
         name: "Web Application Security and Testing",
         unswUrl: "https://www.handbook.unsw.edu.au/undergraduate/courses/current/COMP6443",
+        mark: 91,
+        grade: "HD",
         description:
             "Advanced web security, penetration testing, and exploit development. Practical experience identifying and mitigating real-world vulnerabilities in web systems.",
     },
     {
         year: 2026,
         term: 1,
-        currentlyTaking: true,
         code: "ENGG2400",
         name: "Mechanics of Solids 1",
         unswUrl: "https://www.handbook.unsw.edu.au/undergraduate/courses/current/ENGG2400",
+        mark: 92,
+        grade: "HD",
         description:
             "Stress analysis, material behaviour, and structural modelling. Applied engineering mathematics to analyse and design load-bearing systems.",
     },
     {
         year: 2026,
         term: 1,
-        currentlyTaking: true,
         code: "MTRN3210",
         name: "Feedback Control Systems",
         unswUrl: "https://www.handbook.unsw.edu.au/undergraduate/courses/current/MTRN3210",
+        mark: 85,
+        grade: "HD",
         description:
             "Control theory, stability analysis, and controller design. Implemented feedback systems using mathematical modelling and simulation tools.",
     },
