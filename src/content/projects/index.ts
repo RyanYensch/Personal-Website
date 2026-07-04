@@ -13,18 +13,22 @@ import { PersonalWebsite } from "./personalWebsite";
 import { RouletteSimulator } from "./roulette";
 import { SpellCastSolver } from "./spellCast";
 import { Toohak } from "./toohak";
+import { TerminalVideo } from "./terminalVideo";
+import { ToolsWebsite } from "./toolsWebsite";
 
 export const projects: Project[] = [
     PersonalWebsite,
     DiscordBot,
+    ToolsWebsite,
+    TerminalVideo,
     FreeRooms,
     FreeRoomsScrapers,
     EReuseHacks2026,
+    Physics3D,
     Toohak,
     DungeonMania,
     CSGOSecurityProject,
     GameSwipe,
-    Physics3D,
     CodingEscapeRoom,
     SpellCastSolver,
     ProfileWebsite,
