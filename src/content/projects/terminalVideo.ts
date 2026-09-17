@@ -18,11 +18,19 @@ export const TerminalVideo: Project = {
         "Audio",
         "Video"
     ],
-    coverImage: "/Cpp-icon.webp",
+    coverImage: "/branding/konsole-logo.svg",
     featured: true,
     links: {
         github: "https://github.com/RyanYensch/Terminal-Video"
     },
+    media: [
+        {
+            type: "image",
+            src: "/projects/terminal-video/dvd-video.png",
+            alt: "A red DVD logo rendered as coloured blocks inside a terminal",
+            caption: "A YouTube video rendered directly inside the terminal with playback progress shown below."
+        }
+    ],
     sections: [
         {
             heading: "Overview",

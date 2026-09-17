@@ -240,31 +240,64 @@ export const courses: Course[] = [
     {
         year: 2026,
         term: 2,
-        currentlyTaking: true,
         code: "COMP3121",
         name: "Algorithm Design and Analysis",
         unswUrl: "https://www.handbook.unsw.edu.au/undergraduate/courses/current/COMP3121",
+        mark: 97,
+        grade: "HD",
         description:
             "Advanced algorithmic techniques, complexity analysis, and problem solving. Studied graph algorithms, dynamic programming, greedy methods, and computational efficiency.",
     },
     {
         year: 2026,
         term: 2,
-        currentlyTaking: true,
         code: "MTRN3100",
         name: "Robot Design",
         unswUrl: "https://www.handbook.unsw.edu.au/undergraduate/courses/current/MTRN3100",
+        mark: 94,
+        grade: "HD",
         description:
             "Robotic system design integrating mechanical, electrical, and software components. Focused on embedded systems, sensing, actuation, and autonomous behaviour.",
     },
     {
         year: 2026,
         term: 2,
-        currentlyTaking: true,
         code: "COMP3331",
         name: "Computer Networks and Applications",
         unswUrl: "https://www.handbook.unsw.edu.au/undergraduate/courses/current/COMP3331",
+        mark: 88,
+        grade: "HD",
         description:
             "Network protocols, Internet architecture, and distributed communication systems. Explored transport, routing, congestion control, and practical network programming.",
+    },
+    {
+        year: 2026,
+        term: 3,
+        currentlyTaking: true,
+        code: "DESN2000",
+        name: "Engineering Design and Professional Practice",
+        unswUrl: "https://www.handbook.unsw.edu.au/undergraduate/courses/current/DESN2000",
+        description:
+            "Project-based engineering design and professional practice, applying technical knowledge through teamwork, prototyping, project planning, communication, and design evaluation.",
+    },
+    {
+        year: 2026,
+        term: 3,
+        currentlyTaking: true,
+        code: "COMP3900",
+        name: "Computer Science Project",
+        unswUrl: "https://www.handbook.unsw.edu.au/undergraduate/courses/current/COMP3900",
+        description:
+            "A team software project applying computer science knowledge across requirements, architecture, implementation, testing, collaboration, and project delivery.",
+    },
+    {
+        year: 2026,
+        term: 3,
+        currentlyTaking: true,
+        code: "MTRN3500",
+        name: "Computing Applications in Mechatronics Systems",
+        unswUrl: "https://www.handbook.unsw.edu.au/undergraduate/courses/current/MTRN3500",
+        description:
+            "C++ software for vehicle simulation and control, integrating mechatronic systems, networking, sensing, control, and real-time application development.",
     },
 ];

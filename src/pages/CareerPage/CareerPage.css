@@ -181,8 +181,13 @@
 }
 
 @media (max-width: 560px) {
+    .careerpage {
+        width: 100%;
+        gap: 1rem;
+    }
+
     .career {
-        padding: 1rem;
+        padding: 0.9rem;
     }
 
     .career-headers-top {
@@ -194,12 +199,31 @@
         white-space: normal;
     }
 
+    .career-headers-titleinfo {
+        align-items: flex-start;
+    }
+
+    .career-img {
+        width: 48px;
+        height: 48px;
+    }
+
+    .career-employer,
+    .career-dates {
+        white-space: normal;
+    }
+
     .career-points {
         padding-left: 0.85rem;
     }
 
     .career-point::before {
         left: -0.65rem;
+    }
+
+    .career-section,
+    .career-section .career {
+        padding: 0.9rem;
     }
 }
 

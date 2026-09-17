@@ -15,7 +15,7 @@ export const PersonalWebsite: Project = {
         "Frontend",
         "Web"
     ],
-    coverImage: "/React-icon.png",
+    coverImage: "/branding/ryan-logo.svg",
     featured: true,
     links: {
         github: "https://github.com/RyanYensch/Personal-Website",

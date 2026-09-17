@@ -27,7 +27,7 @@ export const Careers: Career[] = [
         title: "eReuse Officer",
         employer: "Arc - UNSW Student Life",
         start: "December 2024",
-        end: "Present",
+        end: "August 2026",
         summary:
             "Coordinated and managed the eReuse volunteer group, focusing on refurbishing donated technology for individuals and institutions in need.",
         coverImage: "/ereuse-logo.png",

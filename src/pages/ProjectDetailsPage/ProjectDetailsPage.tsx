@@ -44,7 +44,7 @@ export default function ProjectDetailsPage() {
                     <div className="details-info">
                         <img
                             src={project.coverImage}
-                            className="project-img details-img"
+                            className={`project-img details-img ${project.coverImageVariant === "wide" ? "project-img-wide details-img-wide" : ""}`}
                             alt={`${project.title} Cover`}
                         />
                         <h1 className="details-title">{project.title}</h1>
@@ -81,6 +81,36 @@ export default function ProjectDetailsPage() {
                     )}
                 </div>
             </GlassCard>
+
+            {project.media?.length ? (
+                <div className="project-media" aria-label={`${project.title} media`}>
+                    {project.media.map((media, i) => (
+                        <GlassCard key={`${media.src}-${i}`} className="project-media-card">
+                            {media.type === "video" ? (
+                                <video
+                                    className="project-media-item project-media-video"
+                                    controls
+                                    playsInline
+                                    preload="metadata"
+                                    poster={media.poster}
+                                    src={media.src}
+                                    aria-label={media.alt}
+                                >
+                                    Your browser does not support embedded video.
+                                </video>
+                            ) : (
+                                <img
+                                    className="project-media-item project-media-image"
+                                    src={media.src}
+                                    alt={media.alt}
+                                    loading="lazy"
+                                />
+                            )}
+                            {media.caption && <p className="project-media-caption">{media.caption}</p>}
+                        </GlassCard>
+                    ))}
+                </div>
+            ) : null}
 
             {project.sections?.length ? (
                 <div className="project-sections">

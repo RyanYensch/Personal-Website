@@ -40,7 +40,11 @@ function getProjectCard(project: Project): JSX.Element {
             <GlassCard className="project">
                 <div className="project-headers">
                     <div className="project-info">
-                        <img src={project.coverImage} className="project-img" alt={`${project.title} logo`} />
+                        <img
+                            src={project.coverImage}
+                            className={`project-img ${project.coverImageVariant === "wide" ? "project-img-wide" : ""}`}
+                            alt={`${project.title} logo`}
+                        />
                         <h2 className="project-title">{project.title}</h2>
                     </div>
                     <p className="project-summary">{project.summary}</p>

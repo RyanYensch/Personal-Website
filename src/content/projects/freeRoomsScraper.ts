@@ -4,13 +4,17 @@ export const FreeRoomsScrapers: Project = {
     slug: "freerooms-scrapers",
     title: "FreeRooms Scrapers",
     summary:
-        "Backend scraping infrastructure for the FreeRooms project that collects room availability and study space data from UNSW systems.",
+        "A C++20 scraping and data-processing pipeline that collects UNSW room, facility, image, and booking data for FreeRooms.",
     tags: [
-        "TypeScript",
+        "C++",
+        "C++20",
+        "CMake",
+        "libcurl",
         "Web Scraping",
-        "Automation",
+        "REST APIs",
+        "GraphQL",
+        "Docker",
         "Backend",
-        "Data Processing",
         "Team Project"
     ],
     coverImage: "/freerooms.webp",
@@ -21,27 +25,27 @@ export const FreeRoomsScrapers: Project = {
         {
             heading: "Overview",
             body:
-                "This repository contains the data collection infrastructure used by the FreeRooms project. The scrapers gather information about available rooms and study spaces at UNSW so the FreeRooms application can present that data to students in a simple interface."
+                "This repository contains the data collection infrastructure used by FreeRooms. The current publish-scraper is a C++20 application that replaces the legacy NSS implementation and supplies the buildings, rooms, facilities, images, bookings, and course modules used by the student-facing application."
         },
         {
             heading: "My Contributions",
             body:
-                "I developed a new scraper to collect study space availability data. In addition to this, I worked with the team to update the existing room and booking scrapers when the underlying endpoints changed, adapting the scraping logic to work with the new data sources."
+                "I rewrote the active scraper in C++ after UNSW's underlying data source changed. The rewrite introduced a structured CMake project, typed data models, HTTP and database clients, Publish API parsing, room reconciliation, booking transformation, exclusion rules, and automated tests."
         },
         {
-            heading: "What the Scrapers Do",
+            heading: "UNSW Publish Integration",
             body:
-                "The scrapers periodically retrieve data about room bookings and study spaces from university systems and transform it into a format that the FreeRooms backend can consume. This allows the web application to show which spaces are currently free across campus."
+                "The scraper reads booking and location data from the UNSW Publish public API, combines it with committed room metadata, normalises the result, and sends it to the FreeRooms data service. A separate rooms command reconciles Publish location identifiers without deleting or inventing the richer static room data."
         },
         {
-            heading: "Technical Challenges",
+            heading: "Reliability and Data Quality",
             body:
-                "A key challenge was maintaining the scrapers when the original endpoints were replaced. Updating the scraping logic required understanding how the new endpoints behaved and ensuring the data pipeline continued to produce consistent results."
+                "The C++ rewrite includes configurable request concurrency and pacing, retry handling, deterministic sorting, booking classification and module parsing, room and building exclusions, image URL extraction, and validation around static data and Publish mappings."
         },
         {
-            heading: "Why This Project Was Valuable",
+            heading: "Testing and Tooling",
             body:
-                "Working on this repository provided experience building data collection tools and maintaining infrastructure that supports a real student-facing application. It also involved collaborating with other contributors to keep the system working as upstream changes occurred."
+                "The project uses Catch2 unit and integration tests, clang-format, clang-tidy, Docker, and CI. The integration suite exercises the local GraphQL API and checks relationships, ordering, ranges, facility fields, room images, and detailed Publish booking data."
         }
     ]
 };

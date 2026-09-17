@@ -165,3 +165,42 @@
     color: var(--text-0);
     font-weight: 900;
 }
+
+@media (max-width: 420px) {
+    .coursepage {
+        overflow: hidden;
+    }
+
+    .slideC,
+    .slide,
+    .course-card {
+        width: min(calc(100vw - 24px), 362px);
+        height: 320px;
+    }
+
+    .course-content {
+        padding: 14px;
+    }
+
+    .course-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .course-badges {
+        justify-content: flex-start;
+    }
+
+    .course-name {
+        margin-top: 10px;
+        font-size: 1.15rem;
+    }
+
+    .course-desc {
+        line-height: 1.2rem;
+    }
+
+    .btns {
+        margin-top: 82px;
+    }
+}

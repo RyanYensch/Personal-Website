@@ -27,6 +27,7 @@ export default function Navbar() {
                         to="/"
                         onClick={() => setOpen(false)}
                     >
+                        <img className="navbar-logo" src="/branding/ryan-logo.svg" alt="" />
                         Ryan Yensch
                     </Link>
                 </div>

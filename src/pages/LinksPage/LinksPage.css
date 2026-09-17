@@ -66,8 +66,19 @@
 
 @media (max-width: 700px) {
 
+    .linkspage {
+        width: 100%;
+        padding: 1rem 0;
+        gap: 1.25rem;
+    }
+
     .links-grid {
         grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .link-card {
+        padding: 1.1rem;
     }
 
 }

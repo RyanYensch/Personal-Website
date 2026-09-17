@@ -9,6 +9,7 @@ export default function HomePage() {
         <div className="homepage">
 
             <section className="hero-section">
+                <img className="hero-logo" src="/branding/ryan-logo.svg" alt="Ryan Yensch robot logo" />
                 <h1 className="hero-title">Ryan Yensch</h1>
                 <p className="hero-subtitle">
                     Mechatronics Engineering & Computer Science Cyber Security Student

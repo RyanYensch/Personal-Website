@@ -1,15 +1,25 @@
+export type ProjectMedia = {
+    type: "image" | "video";
+    src: string;
+    alt: string;
+    caption?: string;
+    poster?: string;
+};
+
 export type Project = {
     slug: string;
     title: string;
     summary: string;
     tags: string[];
     coverImage: string;
+    coverImageVariant?: "square" | "wide";
     featured?: boolean;
     links?: {
         github?: string;
         deployment?: string;
         doc?: string;
     };
+    media?: ProjectMedia[];
     sections?: Array<{ heading: string, body: string }>;
 };
 

@@ -17,6 +17,15 @@
     max-width: 900px;
 }
 
+.hero-logo {
+    display: block;
+    width: clamp(88px, 14vw, 128px);
+    height: clamp(88px, 14vw, 128px);
+    margin: 0 auto 0.75rem;
+    object-fit: contain;
+    filter: drop-shadow(0 0 22px rgba(94, 234, 212, 0.18));
+}
+
 .hero-title {
     font-size: clamp(2.5rem, 6vw, 4rem);
     font-weight: 900;
@@ -183,6 +192,15 @@
 
 
 @media (max-width: 480px) {
+
+    .homepage {
+        padding: 1.25rem 0.85rem 2rem;
+    }
+
+    .about-card,
+    .skills-card {
+        padding: 1.2rem;
+    }
 
     .hero-title {
         font-size: 2.2rem;

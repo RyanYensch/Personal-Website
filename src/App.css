@@ -1,5 +1,9 @@
 .app {
     position: relative;
     z-index: 1;
-    overflow-x: hidden;
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: clip;
 }
