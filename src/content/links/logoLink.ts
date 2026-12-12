@@ -4,25 +4,21 @@ export const logoLinks: LogoLink[] = [
     {
         name: "LinkedIn",
         img: "/linkedin-icon.svg",
-        ref: "https://www.linkedin.com/in/ryan-yensch/",
-        description: "Connect with me and view my professional profile."
+        ref: "https://www.linkedin.com/in/ryan-yensch/"
     },
     {
         name: "GitHub",
         img: "/github-icon.svg",
-        ref: "https://github.com/RyanYensch",
-        description: "View and explore my open source projects."
+        ref: "https://github.com/RyanYensch"
     },
     {
-        name: "eMail",
+        name: "Email",
         img: "/envelope-solid.svg",
-        ref: "mailto:ryan@yensch.com",
-        description: "Send me a message or reach out for collaboration."
+        ref: "mailto:ryan@yensch.com"
     },
     {
         name: "LeetCode",
         img: "/leetcode.png",
-        ref: "https://leetcode.com/u/RyanYensch/",
-        description: "View my LeetCode history and statistics"
+        ref: "https://leetcode.com/u/RyanYensch/"
     }
 ]

@@ -4,16 +4,21 @@ export const EReuseHacks2026: Project = {
     slug: "ereuse-hacks-2026",
     title: "AI Detector Browser Extension",
     summary:
-        "A UNIHACK 2026 team project that detects whether selected text or images on a webpage are likely to be AI-generated, using a Chrome extension backed by a TypeScript API server.",
+        "A Chrome extension built at UNIHACK 2026 to check whether selected text and images are likely to be AI-generated.",
 
     tags: [
         "TypeScript",
         "React",
-        "Chrome Extension",
+        "Plasmo",
+        "Tailwind CSS",
+        "Node.js",
         "Express",
-        "API Integration",
-        "AI Detection",
-        "Hackathon"
+        "Axios",
+        "Chrome Extension",
+        "REST APIs",
+        "Sapling",
+        "Sightengine",
+        "AI Detection"
     ],
 
     coverImage: "/ai-detector.png",
@@ -25,34 +30,14 @@ export const EReuseHacks2026: Project = {
 
     sections: [
         {
-            heading: "Overview",
+            heading: "My contribution",
             body:
-                "This project was built for UNIHACK 2026 as a browser extension that helps users check whether content on a webpage is likely to be AI-generated. The extension supports both text and image detection, giving users a way to inspect content directly from their browser."
+                "I built TypeScript and Express API endpoints for Sapling text detection and Sightengine image detection, connected them to the extension and contributed to documentation and pull request reviews."
         },
         {
-            heading: "Extension and Backend",
+            heading: "Architecture",
             body:
-                "The project is split into a Chrome extension and a backend service. The extension handles browser interaction and user-facing results, while the backend wraps external AI-detection services behind a central API so private API keys are not exposed to the browser."
-        },
-        {
-            heading: "My Contribution",
-            body:
-                "I worked on the TypeScript backend using Express, creating API endpoints that connected the extension to external detection services. I helped combine the different detection APIs into a single backend interface and linked the frontend to the backend so the extension could return results for both text and image inputs."
-        },
-        {
-            heading: "API Integrations",
-            body:
-                "The backend integrates with Sapling for text AI detection and Sightengine for image AI detection. Keeping these services behind the backend made the project cleaner and avoided exposing private API credentials in the Chrome extension."
-        },
-        {
-            heading: "Hackathon Workflow",
-            body:
-                "Because this was built during a hackathon, the project required fast teamwork, quick technical decisions, and clear division of responsibilities. I also contributed to project documentation, GitHub issue tracking, and pull request review to keep the team moving."
-        },
-        {
-            heading: "What I Learned",
-            body:
-                "This project gave me more experience building API-backed browser tools, handling third-party API integrations, and working in a fast-paced team environment. It also helped me think more carefully about where sensitive logic and credentials should live in a browser extension architecture."
+                "The Plasmo extension handles browser interactions and displays results. API credentials stay on the backend rather than being exposed to the extension."
         }
     ]
 };

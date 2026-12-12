@@ -1,92 +1,62 @@
 import { Link } from "react-router-dom";
-import GlassCard from "../../components/GlassCard/GlassCard";
-import "./HomePage.css";
 import { skills } from "../../content/skills/skills";
-import { FolderGit2, Briefcase, GraduationCap, Link as LinkIcon } from "lucide-react";
+import { projects } from "../../content/projects";
+import { hasProjectTag } from "../../types/projects";
+import "./HomePage.css";
 
 export default function HomePage() {
+    const featured = projects.filter((project) => project.featured);
+
     return (
         <div className="homepage">
-
             <section className="hero-section">
-                <img className="hero-logo" src="/branding/ryan-logo.svg" alt="Ryan Yensch robot logo" />
-                <h1 className="hero-title">Ryan Yensch</h1>
-                <p className="hero-subtitle">
-                    Mechatronics Engineering & Computer Science Cyber Security Student
-                </p>
+                <div className="hero-copy">
+                    <h1>Ryan Yensch</h1>
+                    <p className="hero-subtitle">Mechatronics Engineering & Computer Science</p>
+                    <p className="about-text">
+                        I study at UNSW and work on software, embedded systems and electronics.
+                    </p>
+                    <div className="hero-actions">
+                        <Link className="primary-link" to="/projects">View projects</Link>
+                        <Link to="/career">Career</Link>
+                    </div>
+                </div>
+                <img className="hero-logo" src="/branding/ryan-logo.svg" alt="" width={160} height={160} />
             </section>
 
-            <GlassCard className="about-card">
-                <p className="about-text">
-                    I'm Ryan, a Mechatronics Engineering and Computer Science student at UNSW with a strong
-                    interest in cybersecurity, systems, and building things that actually work in the real world.
-                    I enjoy exploring how software and hardware interact, from web applications and APIs to
-                    embedded systems and FPGA design. Most of my projects come from curiosity of learning how
-                    things break, how they work, and how to build them better.
-                </p>
-            </GlassCard>
+            {featured.length > 0 && (
+                <section className="home-section" aria-labelledby="featured-heading">
+                    <div className="home-section-heading">
+                        <h2 id="featured-heading">Featured projects</h2>
+                        <Link to="/projects">All projects</Link>
+                    </div>
+                    <div className="featured-grid">
+                        {featured.map((project) => (
+                            <Link className="card featured-project" key={project.slug} to={`/projects/${project.slug}`} aria-labelledby={`featured-${project.slug}`}>
+                                {project.coverImage && <img src={project.coverImage} alt="" width={48} height={48} />}
+                                <h3 id={`featured-${project.slug}`}>{project.title}</h3>
+                                <p>{project.summary}</p>
+                            </Link>
+                        ))}
+                    </div>
+                </section>
+            )}
 
-            <div className="home-nav-grid">
-
-                <Link to="/projects" className="nav-tile">
-                    <GlassCard className="glass-tile">
-                        <FolderGit2 className="nav-icon" />
-                        <span>Projects</span>
-                    </GlassCard>
-                </Link>
-
-                <Link to="/courses" className="nav-tile">
-                    <GlassCard className="glass-tile">
-                        <GraduationCap className="nav-icon" />
-                        <span>Courses</span>
-                    </GlassCard>
-                </Link>
-
-                <Link to="/career" className="nav-tile">
-                    <GlassCard className="glass-tile">
-                        <Briefcase className="nav-icon" />
-                        <span>Career</span>
-                    </GlassCard>
-                </Link>
-
-                <Link to="/links" className="nav-tile">
-                    <GlassCard className="glass-tile">
-                        <LinkIcon className="nav-icon" />
-                        <span>Links</span>
-                    </GlassCard>
-                </Link>
-
-            </div>
-
-            <div className="home-socials">
-            </div>
-
-            <GlassCard className="skills-card">
-                <h2 className="skills-title">Technologies & Skills</h2>
-
+            <section className="home-section" aria-labelledby="skills-heading">
+                <div className="home-section-heading"><h2 id="skills-heading">Technologies & skills</h2></div>
                 <div className="skills-grid">
                     {Object.entries(skills).map(([category, items]) => (
                         <div key={category} className="skills-category">
-                            <h3 className="skills-category-title">{category}</h3>
-
-                            <div className="skills-tags">
-                                {items.map(skill => (
-                                    <Link
-                                        key={skill}
-                                        to={`/projects?q=${encodeURIComponent(skill)}`}
-                                        className="skills-link"
-                                    >
-                                        <GlassCard className="skills-tag">
-                                            {skill}
-                                        </GlassCard>
-                                    </Link>
-                                ))}
+                            <h3>{category}</h3>
+                            <div className="tag-list">
+                                {items.map((skill) => projects.some((project) => hasProjectTag(project, skill)) ? (
+                                    <Link key={skill} to={`/projects?tag=${encodeURIComponent(skill)}`} className="tag skills-link">{skill}</Link>
+                                ) : <span key={skill} className="tag">{skill}</span>)}
                             </div>
                         </div>
                     ))}
                 </div>
-            </GlassCard>
-
+            </section>
         </div>
     );
 }

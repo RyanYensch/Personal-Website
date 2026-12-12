@@ -1,65 +1,65 @@
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 import "./Navbar.css";
-import { useEffect, useState } from "react";
 
-const MOBILE_BREAKPOINT = 660;
+const links = [
+    { to: "/projects", label: "Projects" },
+    { to: "/courses", label: "Courses" },
+    { to: "/career", label: "Career" },
+    { to: "/links", label: "Contact" },
+];
 
 export default function Navbar() {
+    const { pathname } = useLocation();
+    // Reset the mobile menu when changing pages.
+    return <Navigation key={pathname} />;
+}
+
+function Navigation() {
     const [open, setOpen] = useState(false);
+    const navRef = useRef<HTMLElement>(null);
+    const toggleRef = useRef<HTMLButtonElement>(null);
 
     useEffect(() => {
-        const handleResize = () => {
-            if (window.innerWidth > MOBILE_BREAKPOINT) {
+        if (!open) return;
+        const closeOnEscape = (event: KeyboardEvent) => {
+            if (event.key === "Escape") {
                 setOpen(false);
+                toggleRef.current?.focus();
             }
         };
-
-        window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
-    }, []);
+        const closeOutside = (event: PointerEvent) => {
+            if (event.target instanceof Node && !navRef.current?.contains(event.target)) setOpen(false);
+        };
+        const desktop = window.matchMedia("(min-width: 721px)");
+        const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
+        document.addEventListener("keydown", closeOnEscape);
+        document.addEventListener("pointerdown", closeOutside);
+        desktop.addEventListener("change", closeOnDesktop);
+        return () => {
+            document.removeEventListener("keydown", closeOnEscape);
+            document.removeEventListener("pointerdown", closeOutside);
+            desktop.removeEventListener("change", closeOnDesktop);
+        };
+    }, [open]);
 
     return (
-        <nav className="navbar glass">
-            <div className="navbar-container">
-                <div className="navbar-name">
-                    <Link
-                        className="navbar-name-link glow-item"
-                        to="/"
-                        onClick={() => setOpen(false)}
-                    >
-                        <img className="navbar-logo" src="/branding/ryan-logo.svg" alt="" />
-                        Ryan Yensch
-                    </Link>
-                </div>
-
-                <ul className="navbar-links">
-                    <li><Link className="navbar-item-link glow-item" to="/projects">Projects</Link></li>
-                    <li><Link className="navbar-item-link glow-item" to="/courses">Courses</Link></li>
-                    <li><Link className="navbar-item-link glow-item" to="/career">Career</Link></li>
-                    <li><Link className="navbar-item-link glow-item" to="/links">Links</Link></li>
-                </ul>
-
-                <button
-                    className={`navbar-toggle glow-item ${open ? "open" : ""}`}
-                    type="button"
-                    aria-label="Toggle navigation"
-                    aria-expanded={open}
-                    onClick={() => setOpen((v) => !v)}
-                >
-                    <span className="navbar-toggle-bar" />
-                    <span className="navbar-toggle-bar" />
-                    <span className="navbar-toggle-bar" />
+        <header className="navbar">
+            <nav className="navbar-container" aria-label="Main navigation" ref={navRef}>
+                <Link className="navbar-name-link" to="/" onClick={() => setOpen(false)}>
+                    <img className="navbar-logo" src="/branding/ryan-logo.svg" alt="" width={36} height={36} />
+                    Ryan Yensch
+                </Link>
+                <button ref={toggleRef} className="navbar-toggle" type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen(!open)}>
+                    {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
                 </button>
-            </div>
-
-            <div className={`navbar-dropdown glass ${open ? "open" : ""}`}>
-                <ul className="navbar-dropdown-links">
-                    <li><Link className="navbar-dropdown-item-link glow-item" to="/projects" onClick={() => setOpen(false)}>Projects</Link></li>
-                    <li><Link className="navbar-dropdown-item-link glow-item" to="/courses" onClick={() => setOpen(false)}>Courses</Link></li>
-                    <li><Link className="navbar-dropdown-item-link glow-item" to="/career" onClick={() => setOpen(false)}>Career</Link></li>
-                    <li><Link className="navbar-dropdown-item-link glow-item" to="/links" onClick={() => setOpen(false)}>Links</Link></li>
+                <ul id="nav-links" className={`navbar-links${open ? " open" : ""}`}>
+                    {links.map(({ to, label }) => (
+                        <li key={to}><NavLink className="navbar-item-link" to={to} onClick={() => setOpen(false)}>{label}</NavLink></li>
+                    ))}
                 </ul>
-            </div>
-        </nav>
+            </nav>
+        </header>
     );
 }

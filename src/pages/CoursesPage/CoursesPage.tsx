@@ -1,221 +1,144 @@
-import { useMemo, useRef, useState } from "react";
-import GlassCard from "../../components/GlassCard/GlassCard";
-import "./CoursesPage.css";
+import { useRef, useState } from "react";
+import type { CSSProperties, KeyboardEvent, MouseEvent, PointerEvent } from "react";
 import { courses } from "../../content/courses/courses";
 import type { Course } from "../../types/courses";
+import { circularOffset, gestureAxis, swipeStep, wrapIndex } from "./carousel";
+import { courseKey, courseYears, coursesForYear } from "./courseData";
+import "./CoursesPage.css";
 
-// Original Design Credit: https://codesandbox.io/p/sandbox/react-carousel-3d-9x3wt
+// Original 3D design credit: https://codesandbox.io/p/sandbox/react-carousel-3d-9x3wt
+const years = courseYears(courses);
 
-function mod(n: number, m: number) {
-    return ((n % m) + m) % m;
-}
-
-
-function circularOffset(i: number, active: number, n: number) {
-    let d = mod(i - active, n);
-    if (d > n / 2) d -= n;
-    return d;
-}
-
-function getSlideStyle(offset: number): React.CSSProperties {
-    if (offset === 0) {
-        return {
-            opacity: 1,
-            transform: "translateX(0px) translateZ(0px) rotateY(0deg)",
-            zIndex: 10,
-            pointerEvents: "auto",
-        };
-    }
-    if (offset === -1) {
-        return {
-            opacity: 1,
-            transform: "translateX(-240px) translateZ(-400px) rotateY(35deg)",
-            zIndex: 9,
-            pointerEvents: "auto",
-        };
-    }
-    if (offset === 1) {
-        return {
-            opacity: 1,
-            transform: "translateX(240px) translateZ(-400px) rotateY(-35deg)",
-            zIndex: 9,
-            pointerEvents: "auto",
-        };
-    }
-    if (offset === -2) {
-        return {
-            opacity: 1,
-            transform: "translateX(-480px) translateZ(-500px) rotateY(35deg)",
-            zIndex: 8,
-            pointerEvents: "none",
-        };
-    }
-    if (offset === 2) {
-        return {
-            opacity: 1,
-            transform: "translateX(480px) translateZ(-500px) rotateY(-35deg)",
-            zIndex: 8,
-            pointerEvents: "none",
-        };
-    }
-
-    const x = offset < 0 ? -480 : 480;
-    const rot = offset < 0 ? 35 : -35;
-    return {
-        opacity: 0,
-        transform: `translateX(${x}px) translateZ(-500px) rotateY(${rot}deg)`,
-        zIndex: 7,
-        pointerEvents: "none",
-    };
-}
+type Gesture = { id: number; x: number; y: number; axis: ReturnType<typeof gestureAxis> };
 
 export default function CoursesPage() {
-    const data = courses;
-    const n = data.length;
-
-    const [active, setActive] = useState(0);
-
-    const next = () => setActive((a) => (a + 1) % n);
-    const prev = () => setActive((a) => (a - 1 + n) % n);
-
-    const activeCourse = useMemo(() => data[active], [data, active]);
-
-    const startXRef = useRef<number | null>(null);
-    const startYRef = useRef<number | null>(null);
-    const pointerIdRef = useRef<number | null>(null);
-
-    const isDraggingRef = useRef(false);
-    const didSwipeRef = useRef(false);
-
-    const DRAG_START_PX = 10;
-    const SWIPE_MIN_PX = 50;
-    const SWIPE_MAX_OFF_AXIS = 60;
-
-    const onPointerDown = (e: React.PointerEvent) => {
-        if (e.pointerType === "mouse" && e.button !== 0) return;
-
-        startXRef.current = e.clientX;
-        startYRef.current = e.clientY;
-        pointerIdRef.current = e.pointerId;
-
-        isDraggingRef.current = false;
-        didSwipeRef.current = false;
-    };
-
-    const onPointerMove = (e: React.PointerEvent) => {
-        if (startXRef.current == null || startYRef.current == null) return;
-
-        const dx = e.clientX - startXRef.current;
-        const dy = e.clientY - startYRef.current;
-
-        if (!isDraggingRef.current && Math.abs(dy) > Math.abs(dx)) return;
-
-        if (!isDraggingRef.current && Math.abs(dx) > DRAG_START_PX) {
-            isDraggingRef.current = true;
-
-            (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
-        }
-    };
-
-    const onPointerUp = (e: React.PointerEvent) => {
-        if (startXRef.current == null || startYRef.current == null) return;
-
-        const dx = e.clientX - startXRef.current;
-        const dy = e.clientY - startYRef.current;
-
-        startXRef.current = null;
-        startYRef.current = null;
-        pointerIdRef.current = null;
-
-        if (!isDraggingRef.current) return;
-
-        isDraggingRef.current = false;
-
-        if (Math.abs(dy) > SWIPE_MAX_OFF_AXIS) return;
-
-        if (dx > SWIPE_MIN_PX) {
-            didSwipeRef.current = true;
-            prev();
-        } else if (dx < -SWIPE_MIN_PX) {
-            didSwipeRef.current = true;
-            next();
-        }
-    };
-
-    const onClickCapture = (e: React.MouseEvent) => {
-        if (didSwipeRef.current) {
-            e.preventDefault();
-            e.stopPropagation();
-            didSwipeRef.current = false;
-        }
-    };
+    const [year, setYear] = useState<number | null>(null);
+    const matching = coursesForYear(courses, year);
 
     return (
-        <div className="projectpage coursepage">
-            <h1>Courses</h1>
-
-            <div className="course-carousel-wrap">
-                <div className="slideC" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onClickCapture={onClickCapture}>
-                    {data.map((course, i) => {
-                        const offset = circularOffset(i, active, n);
-                        const style = getSlideStyle(offset);
-
-                        return (
-                            <div key={course.code} className="slide" style={style}>
-                                <GlassCard className="course-card">
-                                    <CourseCard course={course} />
-                                </GlassCard>
-                            </div>
-                        );
-                    })}
-                </div>
-
-                <div className="btns">
-                    <button className="navbtn" onClick={prev} aria-label="Previous course">
-                        {"<"}
-                    </button>
-                    <button className="navbtn" onClick={next} aria-label="Next course">
-                        {">"}
-                    </button>
-                </div>
-
-                <p className="course-hint">
-                    Viewing: <span className="course-hint-strong">{activeCourse.code}</span>
-                </p>
+        <div className="coursepage">
+            <header className="page-heading"><h1>Courses</h1></header>
+            <div className="course-filters" role="group" aria-label="Filter by year">
+                <button type="button" aria-pressed={year === null} onClick={() => setYear(null)}>All years</button>
+                {years.map((value) => (
+                    <button key={value} type="button" aria-pressed={year === value} onClick={() => setYear(value)}>{value}</button>
+                ))}
             </div>
+            {matching.length > 0 ? <CourseCarousel key={year ?? "all"} items={matching} /> : <p className="empty-state">No courses available.</p>}
         </div>
     );
 }
 
-function CourseCard({ course }: { course: Course }) {
-    const status =
-        course.currentlyTaking ? "Current" : course.mark != null ? `Mark: ${course.mark}` : "Completed";
+function CourseCarousel({ items }: { items: Course[] }) {
+    const [active, setActive] = useState(0);
+    const [dragging, setDragging] = useState(false);
+    const gesture = useRef<Gesture | null>(null);
+    const suppressClick = useRef(false);
+    const count = items.length;
+    const move = (step: number) => setActive((index) => wrapIndex(index + step, count));
+
+    const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+        if (!event.isPrimary || event.button !== 0) return;
+        suppressClick.current = false;
+        if (count < 2 || (event.target as HTMLElement).closest("a, button")) return;
+        gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY, axis: null };
+    };
+
+    const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
+        const start = gesture.current;
+        if (!start || start.id !== event.pointerId || start.axis) return;
+        start.axis = gestureAxis(event.clientX - start.x, event.clientY - start.y);
+        if (start.axis === "horizontal") {
+            event.currentTarget.setPointerCapture(event.pointerId);
+            suppressClick.current = true;
+            setDragging(true);
+            if (event.pointerType === "mouse") window.getSelection()?.removeAllRanges();
+        }
+    };
+
+    const clearGesture = (event: PointerEvent<HTMLDivElement>) => {
+        if (gesture.current?.id !== event.pointerId) return;
+        gesture.current = null;
+        setDragging(false);
+    };
+
+    const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
+        const start = gesture.current;
+        if (!start || start.id !== event.pointerId) return;
+        clearGesture(event);
+        if (start.axis === "horizontal") move(swipeStep(event.clientX - start.x, event.clientY - start.y));
+    };
+
+    const onClickCapture = (event: MouseEvent<HTMLDivElement>) => {
+        if (suppressClick.current && event.detail !== 0) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+        suppressClick.current = false;
+    };
+
+    const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+            (event.target as HTMLElement).closest("select, input, textarea")) return;
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+            event.preventDefault();
+            move(event.key === "ArrowLeft" ? -1 : 1);
+        }
+    };
 
     return (
-        <div className="course-content">
-            <div className="course-top">
-                <div className="course-code">{course.code}</div>
-
-                <div className="course-badges">
-                    <GlassCard className="project-tag course-badge">
-                        Term {course.term} {course.year}
-                    </GlassCard>
-
-                    <GlassCard className="project-tag course-badge">
-                        {status}
-                    </GlassCard>
+        <section className="course-carousel" aria-label="Course carousel" aria-roledescription="carousel">
+            <span className="visually-hidden" role="status" aria-atomic="true">
+                {items[active].code}: {items[active].name}
+            </span>
+            <div className="course-stage-clip">
+                <div className={`course-stage${dragging ? " is-dragging" : ""}`}
+                    onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp}
+                    onPointerCancel={clearGesture} onLostPointerCapture={clearGesture}
+                    onPointerLeave={(event) => { if (!event.currentTarget.hasPointerCapture(event.pointerId)) clearGesture(event); }}
+                    onClickCapture={onClickCapture}>
+                    {items.map((course, index) => {
+                        const offset = circularOffset(index, active, count);
+                        const position = Math.max(-2, Math.min(2, offset));
+                        const current = offset === 0;
+                        const style = { "--position": position, "--depth": Math.abs(position),
+                            "--rotation": `${-Math.sign(position) * 35}deg` } as CSSProperties;
+                        return (
+                            <div key={courseKey(course)} className="course-slide" style={style}
+                                data-active={current} data-visible={Math.abs(offset) <= 2}
+                                inert={!current} aria-hidden={!current}>
+                                <CourseCard course={course} />
+                            </div>
+                        );
+                    })}
                 </div>
             </div>
-
-            <h2 className="course-name">{course.name}</h2>
-
-            <p className="course-desc">{course.description}</p>
-
-            <div className="course-links">
-                <a href={course.unswUrl} target="_blank" rel="noreferrer" className="course-link">
-                    UNSW course page
-                </a>
+            <div className="course-controls" onKeyDown={onKeyDown}>
+                <button type="button" className="course-nav" aria-label="Previous course" disabled={count < 2} onClick={() => move(-1)}>
+                    Previous
+                </button>
+                <button type="button" className="course-nav" aria-label="Next course" disabled={count < 2} onClick={() => move(1)}>
+                    Next
+                </button>
             </div>
-        </div>
+        </section>
+    );
+}
+
+function CourseCard({ course }: { course: Course }) {
+    const result = course.currentlyTaking ? "Current" : course.mark != null
+        ? `${course.mark}${course.grade ? ` (${course.grade})` : ""}`
+        : course.grade;
+    return (
+        <article className="card course-card">
+            <div className="course-meta">
+                <span className="course-code">{course.code}</span>
+                <span className="tag">Term {course.term} {course.year}</span>
+                {result && <span className="tag">{result}</span>}
+            </div>
+            <h2>{course.name}</h2>
+            <p>{course.description}</p>
+            <a href={course.unswUrl} target="_blank" rel="noreferrer">UNSW course page</a>
+        </article>
     );
 }

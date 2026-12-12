@@ -10,7 +10,7 @@ export const courses: Course[] = [
         mark: 89,
         grade: "HD",
         description:
-            "Foundational programming in C covering memory management, pointers, modular design, debugging, and algorithmic thinking. Built strong low-level reasoning and problem-solving skills essential for systems and backend development.",
+            "Foundational programming in C covering memory management, pointers, modular design, debugging, and algorithmic thinking.",
     },
     {
         year: 2024,
@@ -21,7 +21,7 @@ export const courses: Course[] = [
         mark: 81,
         grade: "DN",
         description:
-            "Calculus, linear algebra, and mathematical modelling. Developed analytical problem-solving ability and formal reasoning skills used in optimisation, machine learning, and engineering analysis.",
+            "Calculus, linear algebra, and mathematical modelling.",
     },
     {
         year: 2024,
@@ -31,7 +31,7 @@ export const courses: Course[] = [
         unswUrl: "https://www.handbook.unsw.edu.au/undergraduate/courses/current/PHYS1121",
         grade: "SY",
         description:
-            "Mechanics, electromagnetism, and experimental physics. Strengthened quantitative modelling skills and applied mathematics to real-world engineering systems.",
+            "Mechanics, electromagnetism, and experimental physics.",
     },
 
     {
@@ -43,7 +43,7 @@ export const courses: Course[] = [
         mark: 85,
         grade: "HD",
         description:
-            "Multivariable calculus, differential equations, and advanced linear algebra. Built mathematical foundations for control systems, numerical computing, and optimisation problems.",
+            "Multivariable calculus, differential equations, and advanced linear algebra.",
     },
     {
         year: 2024,
@@ -54,7 +54,7 @@ export const courses: Course[] = [
         mark: 80,
         grade: "DN",
         description:
-            "Statics and dynamics of engineering systems. Developed structured modelling approaches and rigorous problem decomposition applicable to mechanical and robotics systems.",
+            "Statics and dynamics of engineering systems.",
     },
     {
         year: 2024,
@@ -65,7 +65,7 @@ export const courses: Course[] = [
         mark: 100,
         grade: "HD",
         description:
-            "Team-based software development using Git, CI/CD, REST APIs, and agile workflows. Focused on scalable backend design, automated testing, and collaborative engineering practices.",
+            "Team-based software development using Git, CI/CD, REST APIs, automated testing and agile workflows.",
     },
 
     {
@@ -77,7 +77,7 @@ export const courses: Course[] = [
         mark: 83,
         grade: "DN",
         description:
-            "Project-based engineering design with stakeholder requirements, prototyping, and iterative development. Strengthened teamwork, documentation, and systems-level thinking.",
+            "Project-based engineering design with stakeholder requirements, prototyping, and iterative development.",
     },
     {
         year: 2024,
@@ -88,7 +88,7 @@ export const courses: Course[] = [
         mark: 91,
         grade: "HD",
         description:
-            "Circuit analysis, signal behaviour, and electronic systems modelling. Built strong fundamentals in hardware-level reasoning and applied mathematics.",
+            "Circuit analysis, signal behaviour, and electronic systems modelling.",
     },
     {
         year: 2024,
@@ -99,7 +99,7 @@ export const courses: Course[] = [
         mark: 94,
         grade: "HD",
         description:
-            "Low-level systems programming, assembly, memory management, and concurrency. Developed deep understanding of how software interacts with hardware and operating systems.",
+            "Low-level systems programming, assembly, memory management, and concurrency.",
     },
 
     {
@@ -111,7 +111,7 @@ export const courses: Course[] = [
         mark: 89,
         grade: "HD",
         description:
-            "Advanced differential equations, transforms, and applied mathematical modelling. Strengthened analytical techniques used in control, signal processing, and robotics.",
+            "Advanced differential equations, transforms, and applied mathematical modelling.",
     },
     {
         year: 2025,
@@ -122,7 +122,7 @@ export const courses: Course[] = [
         mark: 94,
         grade: "HD",
         description:
-            "RTL design, finite state machines, FPGA implementation, and timing analysis. Gained practical experience designing and verifying digital hardware systems.",
+            "RTL design, finite state machines, FPGA implementation, and timing analysis.",
     },
     {
         year: 2025,
@@ -133,7 +133,7 @@ export const courses: Course[] = [
         mark: 97,
         grade: "HD",
         description:
-            "Complexity analysis, advanced data structures, graph algorithms, and optimisation. Strengthened problem-solving under performance constraints and algorithmic reasoning.",
+            "Complexity analysis, advanced data structures, graph algorithms, and optimisation.",
     },
 
     {
@@ -145,7 +145,7 @@ export const courses: Course[] = [
         mark: 90,
         grade: "HD",
         description:
-            "Object-oriented architecture, design patterns, testing, and maintainable software design. Focused on scalable, modular systems and clean code practices.",
+            "Object-oriented architecture, design patterns, testing, and maintainable software design.",
     },
     {
         year: 2025,
@@ -156,7 +156,7 @@ export const courses: Course[] = [
         mark: 83,
         grade: "DN",
         description:
-            "Applied cryptography, authentication protocols, threat modelling, and security engineering. Built practical understanding of secure system design and vulnerability mitigation.",
+            "Applied cryptography, authentication protocols, threat modelling, and security engineering.",
     },
     {
         year: 2025,
@@ -167,7 +167,7 @@ export const courses: Course[] = [
         mark: 88,
         grade: "HD",
         description:
-            "Dynamics and advanced mechanical system modelling. Applied mathematical tools to real-world mechanical engineering problems.",
+            "Dynamics and advanced mechanical system modelling.",
     },
 
     {
@@ -179,7 +179,7 @@ export const courses: Course[] = [
         mark: 89,
         grade: "HD",
         description:
-            "Numerical optimisation, statistical modelling, and computational methods. Developed tools for data-driven decision making and simulation-based engineering.",
+            "Numerical optimisation, statistical modelling, and computational methods.",
     },
     {
         year: 2025,
@@ -190,7 +190,7 @@ export const courses: Course[] = [
         mark: 96,
         grade: "HD",
         description:
-            "Embedded systems programming, real-time control, and hardware-software integration. Built experience interfacing sensors, actuators, and microcontrollers.",
+            "Embedded systems programming, real-time control, sensors, actuators and microcontrollers.",
     },
     {
         year: 2025,
@@ -201,7 +201,7 @@ export const courses: Course[] = [
         mark: 87,
         grade: "HD",
         description:
-            "Engineering design processes, manufacturing methods, and CAD-based prototyping. Emphasised practical product development and technical documentation.",
+            "Engineering design processes, manufacturing methods, and CAD-based prototyping.",
     },
 
     {
@@ -213,7 +213,7 @@ export const courses: Course[] = [
         mark: 91,
         grade: "HD",
         description:
-            "Advanced web security, penetration testing, and exploit development. Practical experience identifying and mitigating real-world vulnerabilities in web systems.",
+            "Advanced web security, penetration testing, and exploit development.",
     },
     {
         year: 2026,
@@ -224,7 +224,7 @@ export const courses: Course[] = [
         mark: 92,
         grade: "HD",
         description:
-            "Stress analysis, material behaviour, and structural modelling. Applied engineering mathematics to analyse and design load-bearing systems.",
+            "Stress analysis, material behaviour, and structural modelling.",
     },
     {
         year: 2026,
@@ -235,7 +235,7 @@ export const courses: Course[] = [
         mark: 85,
         grade: "HD",
         description:
-            "Control theory, stability analysis, and controller design. Implemented feedback systems using mathematical modelling and simulation tools.",
+            "Control theory, stability analysis, controller design, mathematical modelling and simulation.",
     },
     {
         year: 2026,
@@ -246,7 +246,7 @@ export const courses: Course[] = [
         mark: 97,
         grade: "HD",
         description:
-            "Advanced algorithmic techniques, complexity analysis, and problem solving. Studied graph algorithms, dynamic programming, greedy methods, and computational efficiency.",
+            "Complexity analysis, graph algorithms, dynamic programming and greedy methods.",
     },
     {
         year: 2026,
@@ -257,7 +257,7 @@ export const courses: Course[] = [
         mark: 94,
         grade: "HD",
         description:
-            "Robotic system design integrating mechanical, electrical, and software components. Focused on embedded systems, sensing, actuation, and autonomous behaviour.",
+            "Robotic system design, embedded systems, sensing, actuation and autonomous behaviour.",
     },
     {
         year: 2026,
@@ -268,7 +268,7 @@ export const courses: Course[] = [
         mark: 88,
         grade: "HD",
         description:
-            "Network protocols, Internet architecture, and distributed communication systems. Explored transport, routing, congestion control, and practical network programming.",
+            "Network protocols, Internet architecture, transport, routing, congestion control and network programming.",
     },
     {
         year: 2026,
