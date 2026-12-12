@@ -1,0 +1,35 @@
+# Ryan Yensch
+
+> Personal portfolio of Ryan Yensch, a mechatronics engineering and computer science student at UNSW.
+
+## Portfolio
+
+- [Portfolio text](https://ryan.yensch.com/llms-full.txt): Project details, career, skills and course descriptions in plain text.
+- [Home](https://ryan.yensch.com/): Mechatronics engineering and computer science student at UNSW. Explore my software, electronics and embedded systems projects.
+- [Projects](https://ryan.yensch.com/projects): Software, electronics and embedded systems projects by Ryan Yensch.
+- [Courses](https://ryan.yensch.com/courses): My engineering and computer science coursework at UNSW.
+- [Career](https://ryan.yensch.com/career): My work experience, education, leadership and achievements.
+- [Contact](https://ryan.yensch.com/links): Find my GitHub, LinkedIn and contact details.
+
+## Projects
+
+- [Personal Website](https://ryan.yensch.com/projects/personalwebsite): The portfolio you are viewing now, built with React and TypeScript.
+- [NFC Business Card](https://ryan.yensch.com/projects/nfc-business-card): A passive PCB business card that opens my website and lights the robot logo’s eyes when tapped with a phone.
+- [Freerooms](https://ryan.yensch.com/projects/freerooms): A DevSoc web application for finding vacant rooms on the UNSW campus.
+- [MotionDance](https://ryan.yensch.com/projects/motiondance): A computer vision platform for practising dance and comparing recorded movements against reference videos, developed as a UNSW COMP3900 team project.
+- [Homelab](https://ryan.yensch.com/projects/homelab): A self-hosted infrastructure setup for running personal services, experimenting with Linux and deploying software projects.
+- [eReuse Discord Bot](https://ryan.yensch.com/projects/ereuse-discord-bot): A Discord bot for the eReuse volunteer community.
+- [Tools Website](https://ryan.yensch.com/projects/toolswebsite): A collection of browser-based developer utilities at tools.yensch.com.
+- [Terminal Video Player](https://ryan.yensch.com/projects/terminalvideo): A C++ YouTube video player that renders frames as coloured blocks in the terminal while playing audio.
+- [Graph War Bot](https://ryan.yensch.com/projects/graph-war-bot): A bot that reads a Graphwar match and generates an equation for an attack path around obstacles.
+- [Freerooms Scrapers](https://ryan.yensch.com/projects/freerooms-scrapers): A C++20 pipeline that collects UNSW room, facility, image and booking data for Freerooms.
+- [AI Detector Browser Extension](https://ryan.yensch.com/projects/ereuse-hacks-2026): A Chrome extension built at UNIHACK 2026 to check whether selected text and images are likely to be AI-generated.
+- [3D Physics](https://ryan.yensch.com/projects/3dphysics): An experimental 3D physics simulator written in C++ and OpenGL.
+- [Toohak](https://ryan.yensch.com/projects/toohak): A multiplayer quiz platform backend developed for UNSW COMP1531.
+- [Dungeon Mania](https://ryan.yensch.com/projects/dungeonmania): A Java dungeon game engine developed for UNSW COMP2511.
+- [CS:GO Security Research Project](https://ryan.yensch.com/projects/csgo-security-project): A COMP6841 security research project investigating game modifications, process memory and rendering overlays.
+- [GameSwipe](https://ryan.yensch.com/projects/gameswipe): A swipe-based web app for deciding which Steam game to play with friends.
+- [Coding Escape Room](https://ryan.yensch.com/projects/coding-escape-room): A desktop escape room game where players solve programming challenges to unlock files, computers and doors.
+- [SpellCast Solver](https://ryan.yensch.com/projects/spellcastsolver): A Python desktop tool that finds high-scoring moves on a SpellCast board.
+- [Old Profile Website](https://ryan.yensch.com/projects/profile-website): An earlier portfolio website built around an “opposites attract” design theme.
+- [Roulette Simulator](https://ryan.yensch.com/projects/roulette-simulator): A Python desktop roulette simulator.

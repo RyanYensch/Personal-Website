@@ -4,18 +4,16 @@ export const GraphWarBot: Project = {
     slug: "graph-war-bot",
     title: "Graph War Bot",
     summary:
-        "An OpenCV bot that reads a Graphwar match, detects players and obstacles, then generates an equation for an attack path that can hit as many enemies as possible.",
+        "A bot that reads a Graphwar match and generates an equation for an attack path around obstacles.",
     tags: [
         "Python",
         "OpenCV",
         "Computer Vision",
         "Pathfinding",
-        "Algorithms",
-        "Automation"
+        "Algorithms"
     ],
     coverImage: "/branding/graphwar-logo.png",
     coverImageVariant: "wide",
-    featured: true,
     links: {
         github: "https://github.com/RyanYensch/Graph-War-Bot"
     },
@@ -37,24 +35,14 @@ export const GraphWarBot: Project = {
     ],
     sections: [
         {
-            heading: "Overview",
+            heading: "Computer vision",
             body:
-                "Graph War Bot captures the Graphwar game window and uses OpenCV to interpret the current match. It identifies the active player, separates teammates from enemies, detects obstacles, and searches for a valid attack path."
+                "The bot converts the captured game window to HSV, uses colour masks and connected-component analysis to locate players and obstacles, then maps pixel locations to game coordinates."
         },
         {
-            heading: "Computer Vision",
+            heading: "Path generation",
             body:
-                "The image-processing pipeline converts the captured window to HSV, crops the game grid, and uses colour masks plus connected-component analysis to locate players, the current turn indicator, and solid obstacles. Pixel locations are converted back into Graphwar coordinates."
-        },
-        {
-            heading: "Path and Equation Generation",
-            body:
-                "The bot evaluates forward-moving paths around inflated obstacle boundaries, scores them by the enemies they intersect, and converts the chosen waypoints into an absolute-value equation that can be entered into the game."
-        },
-        {
-            heading: "Visual Output",
-            body:
-                "For debugging and demonstration, the result is drawn over the captured game grid so the selected route and detected hits can be checked visually before using the generated equation."
+                "It evaluates forward-moving paths around obstacles, scores them by enemy intersections and converts the selected waypoints into an absolute-value equation."
         }
     ]
 };

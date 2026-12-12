@@ -4,13 +4,13 @@ export const SpellCastSolver: Project = {
     slug: "spellcastsolver",
     title: "SpellCast Solver",
     summary:
-        "A Python tool that analyzes a SpellCast board and calculates the highest-scoring words, helping players find the optimal move.",
+        "A Python desktop tool that finds high-scoring moves on a SpellCast board.",
     tags: [
         "Python",
+        "Tkinter",
         "Algorithms",
         "Search",
-        "Game Solver",
-        "Automation"
+        "Game Solver"
     ],
     coverImage: "/spellcast.png",
     links: {
@@ -18,24 +18,9 @@ export const SpellCastSolver: Project = {
     },
     sections: [
         {
-            heading: "Overview",
+            heading: "How it works",
             body:
-                "SpellCast Solver is a small project I built to experiment with algorithmic problem solving. The program analyzes a SpellCast game board and determines the best possible word choices based on scoring rules and tile modifiers."
-        },
-        {
-            heading: "How It Works",
-            body:
-                "The solver searches the board to generate valid word paths and calculates their score based on letter values and board multipliers. By evaluating many possible paths, it identifies the highest scoring options available from the current board state."
-        },
-        {
-            heading: "Technical Focus",
-            body:
-                "This project focuses on implementing search algorithms and efficient word lookup. Solving this type of puzzle requires exploring a large number of possible paths while pruning invalid or low-value branches to keep the computation practical."
-        },
-        {
-            heading: "Why I Built It",
-            body:
-                "The main goal of this project was to explore algorithmic thinking and build something small but interesting around a real game. It was a fun way to practice Python and experiment with search strategies and optimisation."
+                "The solver searches valid word paths and scores them using tile modifiers. The Tkinter interface lets users enter the board, assign bonus tiles and calculate moves with or without letter swaps."
         }
     ]
 };

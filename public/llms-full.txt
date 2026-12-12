@@ -1,0 +1,525 @@
+# Ryan Yensch
+
+Personal portfolio of Ryan Yensch, a mechatronics engineering and computer science student at UNSW.
+
+Website: https://ryan.yensch.com/
+
+## Projects
+
+### [Personal Website](https://ryan.yensch.com/projects/personalwebsite)
+
+The portfolio you are viewing now, built with React and TypeScript.
+
+Technologies: React, TypeScript, Vite, React Router, Lucide, CSS, Canvas API, Cloudflare Workers, Wrangler
+
+#### Design
+
+I built the interactive canvas star background and the swipeable 3D course carousel. The site uses shared CSS variables and local TypeScript content files for projects, coursework and career information.
+
+- [github](https://github.com/RyanYensch/Personal-Website)
+- [deployment](https://ryan.yensch.com)
+
+### [NFC Business Card](https://ryan.yensch.com/projects/nfc-business-card)
+
+A passive PCB business card that opens my website and lights the robot logo’s eyes when tapped with a phone.
+
+Technologies: KiCad, PCB Design, NFC, ST25DV04KC, Energy Harvesting, Electronics, Embedded Hardware
+
+#### Hardware
+
+I designed the schematic and wallet-sized board in KiCad, including the five-turn PCB antenna, ST25DV04KC NFC tag and two red 0603 LEDs. The LEDs use energy harvested from the reader, so the card needs no battery.
+
+#### Manufacturing
+
+The repository contains the KiCad project, Gerbers, drill files, bill of materials and component placement files.
+
+- [github](https://github.com/RyanYensch/NFC_Business_Card)
+- [deployment](https://ryan.yensch.com/nfc)
+
+### [Freerooms](https://ryan.yensch.com/projects/freerooms)
+
+A DevSoc web application for finding vacant rooms on the UNSW campus.
+
+Technologies: TypeScript, React, Next.js, Material UI, Redux Toolkit, React Native, Node.js, Express, MongoDB, GraphQL, Zod, Mapbox, Docker, Jest, REST APIs, CSS
+
+#### My contribution
+
+As Freerooms web director, I contributed to the frontend and backend, including the landing page redesign, multi-select booking filters and individual booking pages.
+
+#### Application
+
+Students can search rooms and buildings, view availability and room timetables, filter bookings and find available rooms on a campus map.
+
+- [github](https://github.com/devsoc-unsw/freerooms)
+- [deployment](https://freerooms.devsoc.app)
+
+### [MotionDance](https://ryan.yensch.com/projects/motiondance)
+
+A computer vision platform for practising dance and comparing recorded movements against reference videos, developed as a UNSW COMP3900 team project.
+
+Technologies: Python, TypeScript, React, Next.js, FastAPI, OpenCV, YOLO, MediaPipe, PostgreSQL, MinIO, Docker, Docker Compose, Nginx, Cloudflare Tunnel, GitLab CI/CD, Locust
+
+#### Pose estimation and dancer tracking
+
+I worked on the reference video pipeline using YOLO person detection and segmentation, multi-dancer identity tracking and MediaPipe pose landmarks. The pipeline preserves frame timestamps and allows users to select a dancer for comparison.
+
+#### Ghost skeleton overlay
+
+I implemented a time-synchronised reference skeleton overlay for webcam and uploaded-video results, using 3D pose normalisation and projection to adapt the reference pose to the comparison dancer while preserving meaningful movement differences.
+
+#### Deployment and performance
+
+I configured a self-hosted Docker Compose deployment with GitLab CI/CD, PostgreSQL, MinIO, Nginx and Cloudflare Tunnel. I also tested pose caching and ran Locust benchmarks for video uploads, browsing and mixed workloads under different resource limits.
+
+
+### [Homelab](https://ryan.yensch.com/projects/homelab)
+
+A self-hosted infrastructure setup for running personal services, experimenting with Linux and deploying software projects.
+
+Technologies: Proxmox VE, KVM, LXC, Linux, Debian, Docker, Docker Compose, TrueNAS, NFS, GitLab CI/CD, GitLab Runner, Nginx, Cloudflare Tunnel, Tailscale, TCP Networking
+
+#### Virtualisation and storage
+
+I built a three-node Proxmox VE cluster using small desktop PCs, configured Linux virtual machines and containers, and tested container migration between hosts. A separate TrueNAS server provides network storage using NFS.
+
+#### Self-hosted services
+
+I run Docker Compose services including Immich, Jellyfin, a notes server and a Discord bot. I use Tailscale for private remote access and Cloudflare Tunnel for selected web services, and manage service configuration and networking on Linux.
+
+#### Continuous integration and deployment
+
+I configured a self-hosted GitLab Runner for MotionDance deployments, with automated Docker builds, service updates and post-deployment health checks. Nginx acts as the reverse proxy for the application.
+
+
+### [eReuse Discord Bot](https://ryan.yensch.com/projects/ereuse-discord-bot)
+
+A Discord bot for the eReuse volunteer community.
+
+Technologies: Python, discord.py, Pillow, aiohttp, Requests, Beautiful Soup, mcstatus, mcrcon, Discord Bot, Automation
+
+#### Implementation
+
+The Python bot uses separate cogs, helper modules and data files to organise server management and automation features.
+
+- [github](https://github.com/eReuse-Arc/discord-bot)
+
+### [Tools Website](https://ryan.yensch.com/projects/toolswebsite)
+
+A collection of browser-based developer utilities at tools.yensch.com.
+
+Technologies: React, TypeScript, Vite, React Router, Lucide, Cloudflare, Wrangler, CSS
+
+#### Tools
+
+Includes text comparison, regex testing, Base64 and JWT tools, SQL injection query visualisation, JSON formatting, timestamp and URL conversion, Markdown previews and colour conversion.
+
+- [github](https://github.com/RyanYensch/Tools-Website)
+- [deployment](https://tools.yensch.com)
+
+### [Terminal Video Player](https://ryan.yensch.com/projects/terminalvideo)
+
+A C++ YouTube video player that renders frames as coloured blocks in the terminal while playing audio.
+
+Technologies: C++, OpenCV, miniaudio, yt-dlp, Node.js, Makefile, ANSI Escape Codes, Linux, macOS, Audio, Video
+
+#### Rendering
+
+OpenCV resizes frames to the terminal dimensions and converts them to RGB for rendering with ANSI background colours. The player uses the alternate terminal screen and hides the cursor during playback.
+
+#### Playback
+
+yt-dlp retrieves the audio and video files, and miniaudio plays the audio. The renderer compares frame timing with audio playback and skips frames when needed to stay in sync.
+
+- [github](https://github.com/RyanYensch/Terminal-Video)
+
+### [Graph War Bot](https://ryan.yensch.com/projects/graph-war-bot)
+
+A bot that reads a Graphwar match and generates an equation for an attack path around obstacles.
+
+Technologies: Python, OpenCV, Computer Vision, Pathfinding, Algorithms
+
+#### Computer vision
+
+The bot converts the captured game window to HSV, uses colour masks and connected-component analysis to locate players and obstacles, then maps pixel locations to game coordinates.
+
+#### Path generation
+
+It evaluates forward-moving paths around obstacles, scores them by enemy intersections and converts the selected waypoints into an absolute-value equation.
+
+- [github](https://github.com/RyanYensch/Graph-War-Bot)
+
+### [Freerooms Scrapers](https://ryan.yensch.com/projects/freerooms-scrapers)
+
+A C++20 pipeline that collects UNSW room, facility, image and booking data for Freerooms.
+
+Technologies: C++, C++20, CMake, libcurl, nlohmann/json, Catch2, GraphQL, REST APIs, Docker, clang-tidy, CI/CD, Web Scraping
+
+#### My contribution
+
+I rewrote the active scraper in C++ after UNSW changed its data source. The rewrite includes typed data models, HTTP and database clients, Publish API parsing, booking transformation and room reconciliation.
+
+#### Data collection
+
+The scraper combines UNSW Publish API data with committed room metadata and sends it to the Freerooms data service. It supports request concurrency, retries, exclusion rules and deterministic sorting.
+
+#### Testing
+
+Catch2 unit and integration tests cover parsing, GraphQL relationships, room metadata and bookings.
+
+- [github](https://github.com/devsoc-unsw/freerooms-scrapers)
+
+### [AI Detector Browser Extension](https://ryan.yensch.com/projects/ereuse-hacks-2026)
+
+A Chrome extension built at UNIHACK 2026 to check whether selected text and images are likely to be AI-generated.
+
+Technologies: TypeScript, React, Plasmo, Tailwind CSS, Node.js, Express, Axios, Chrome Extension, REST APIs, Sapling, Sightengine, AI Detection
+
+#### My contribution
+
+I built TypeScript and Express API endpoints for Sapling text detection and Sightengine image detection, connected them to the extension and contributed to documentation and pull request reviews.
+
+#### Architecture
+
+The Plasmo extension handles browser interactions and displays results. API credentials stay on the backend rather than being exposed to the extension.
+
+- [github](https://github.com/RyanYensch/eReuseHacks2026)
+- [doc](https://devpost.com/software/ereuse-hacks)
+
+### [3D Physics](https://ryan.yensch.com/projects/3dphysics)
+
+An experimental 3D physics simulator written in C++ and OpenGL.
+
+Technologies: In Progress, C++, OpenGL, GLFW, GLM, Dear ImGui, Makefile, Linux, Physics Simulation
+
+#### Simulation
+
+I am experimenting with object motion, forces and interactions between bodies. The simulator includes a free-fly camera, pause controls and a Dear ImGui panel for adding objects.
+
+- [github](https://github.com/RyanYensch/3DPhysics)
+
+### [Toohak](https://ryan.yensch.com/projects/toohak)
+
+A multiplayer quiz platform backend developed for UNSW COMP1531.
+
+Technologies: TypeScript, Node.js, Express, REST APIs, Jest, Git, CI/CD, Authentication
+
+#### Backend
+
+The Express API handles authentication, quiz management, player sessions and gameplay. The project also uses persistent storage, hashed passwords and session identifiers.
+
+#### Testing
+
+The team used test-first development, black-box tests, CI, linting and merge requests. I received a final course mark of 100.
+
+
+### [Dungeon Mania](https://ryan.yensch.com/projects/dungeonmania)
+
+A Java dungeon game engine developed for UNSW COMP2511.
+
+Technologies: Java, OOP, Design Patterns, Dijkstra, Prim’s Algorithm, Game Engine, Testing, Git, Algorithms
+
+#### Game engine
+
+The engine handles movement, combat, crafting, potions, portals, switches and bombs through discrete game ticks. Strategy, Factory, Composite and State patterns organise the entity and goal logic.
+
+#### Algorithms and extensions
+
+Dijkstra’s algorithm handles enemy pathfinding, including variable terrain costs. Other extensions include saving game state, time travel, procedural dungeon generation using randomised Prim’s algorithm and logic circuits.
+
+#### Testing
+
+The team used unit, integration and system tests alongside Git, merge requests and code reviews.
+
+
+### [CS:GO Security Research Project](https://ryan.yensch.com/projects/csgo-security-project)
+
+A COMP6841 security research project investigating game modifications, process memory and rendering overlays.
+
+Technologies: C++, MinHook, Dear ImGui, Security, Reverse Engineering, Memory Hooking, Windows
+
+#### Research
+
+I explored game internals using C++, MinHook and ImGui as part of my security coursework. This project was for academic research, not for use in online matches.
+
+
+### [GameSwipe](https://ryan.yensch.com/projects/gameswipe)
+
+A swipe-based web app for deciding which Steam game to play with friends.
+
+Technologies: In Progress, TypeScript, React, Vite, Node.js, Express, PostgreSQL, Zod, Vitest, Steam API
+
+#### How it works
+
+Players connect their Steam libraries and swipe through a shared pool of games. The app finds matches when everyone agrees on a game. This is a collaborative work in progress.
+
+- [github](https://github.com/Coding-Kitties-Club/GameSwipe)
+
+### [Coding Escape Room](https://ryan.yensch.com/projects/coding-escape-room)
+
+A desktop escape room game where players solve programming challenges to unlock files, computers and doors.
+
+Technologies: Python, Tkinter, C++, HTML, CSS, JavaScript, screeninfo, Game Development, Algorithms
+
+#### Game design
+
+The Python and Tkinter interface simulates a computer desktop with files, notes, locked screens and terminals. Players solve LeetCode-inspired C++ challenges to progress.
+
+#### Results
+
+The game tracks completion time and other statistics and generates an HTML results page with JavaScript and CSS.
+
+- [github](https://github.com/RyanYensch/CodingEscapeRoom)
+
+### [SpellCast Solver](https://ryan.yensch.com/projects/spellcastsolver)
+
+A Python desktop tool that finds high-scoring moves on a SpellCast board.
+
+Technologies: Python, Tkinter, Algorithms, Search, Game Solver
+
+#### How it works
+
+The solver searches valid word paths and scores them using tile modifiers. The Tkinter interface lets users enter the board, assign bonus tiles and calculate moves with or without letter swaps.
+
+- [github](https://github.com/RyanYensch/SpellCastSolver)
+
+### [Old Profile Website](https://ryan.yensch.com/projects/profile-website)
+
+An earlier portfolio website built around an “opposites attract” design theme.
+
+Technologies: HTML, CSS, JavaScript, GitHub Pages, UI Design
+
+#### Design
+
+I experimented with contrasting colours, dark and light layouts and structured versus free-form elements using HTML, CSS and JavaScript.
+
+- [github](https://github.com/RyanYensch/Profile)
+- [deployment](https://ryanyensch.github.io/Profile/)
+
+### [Roulette Simulator](https://ryan.yensch.com/projects/roulette-simulator)
+
+A Python desktop roulette simulator.
+
+Technologies: Python, Tkinter, GUI, Simulation, Game Development
+
+#### Implementation
+
+The application generates random spin outcomes, evaluates bets and updates the game state in a Tkinter interface.
+
+- [github](https://github.com/RyanYensch/Roulette)
+
+## Career
+
+### Junior Programmer / Technical Build Technician
+
+Labyrinth Escape Rooms (April 2026 to Present)
+
+I design PCBs, write embedded firmware and develop the software and infrastructure that run escape rooms.
+
+- Design custom PCBs and embedded electronics in KiCad, including ESP32-based controllers, physical control interfaces and breakout boards; prototype, solder and debug hardware.
+- Develop reusable C/C++ firmware for ESP32 and Arduino devices, including hardware abstraction, GPIO, peripheral drivers, MQTT messaging and recovery from network interruptions.
+- Build MQTT-based room control systems with Mosquitto and Node-RED, integrating QLab show control over OSC for coordinated audio, video and interactive effects.
+- Develop TypeScript and Preact interfaces for game masters, including room control, live camera monitoring and integration with USB-connected physical controls.
+- Build Python services for Raspberry Pi media playback and Linux-based workstations, using GStreamer, Chromium, systemd and serial communication.
+- Configure and maintain Linux servers, Docker deployments, networking, reverse proxies, Tailscale remote access and automated builds; troubleshoot connectivity, device failures and service reliability.
+- Maintain existing puzzle electronics, wiring and control software, and test new hardware and software before introducing them to live systems.
+
+Technologies and skills: C, C++, Python, TypeScript, JavaScript, KiCad, PCB Design, ESP32, Arduino, PlatformIO, Raspberry Pi, MQTT, Mosquitto, Node-RED, QLab, OSC, Preact, Vite, Bun, GStreamer, Linux, systemd, Docker, Nginx, Tailscale, Ethernet, TCP/IP, USB Serial, GitHub Actions
+
+### eReuse Officer
+
+Arc - UNSW Student Life (December 2024 to August 2026)
+
+Managed volunteers refurbishing donated technology for people and institutions in need.
+
+- Coordinated hardware refurbishment and volunteer teams.
+- Improved intake and testing procedures.
+- Documented processes for new volunteers.
+
+Technologies and skills: Leadership, Project Coordination, Technical Troubleshooting, Communication
+
+### Lead Coding Instructor
+
+CODE4FUN (October 2024 to Present)
+
+Taught Scratch and Python to primary and secondary students.
+
+- Designed lessons for different skill levels.
+- Helped students debug their programs and assessed their progress.
+
+Technologies and skills: Teaching, Problem Solving, Python, Communication
+
+### Mathematics Tutor
+
+Self Employed (February 2023 to December 2023)
+
+Tutored high school advanced mathematics, including algebra and calculus.
+
+- Prepared individual lesson plans and provided targeted practice and feedback.
+
+Technologies and skills: Tutoring, Analytical Thinking, Communication, Problem Solving
+
+### Receptionist, Swim Instructor, Lifeguard
+
+SwimTech Albury (March 2021 to December 2023)
+
+Worked across swim instruction, pool safety and reception.
+
+- Taught swimming to different age groups.
+- Maintained pool safety as a certified lifeguard.
+- Handled front-desk operations and customer enquiries.
+
+Technologies and skills: Customer Service, Safety, Instruction, Responsibility
+
+### Bachelor of Engineering (Robotics and Mechatronics) (Honours)
+
+UNSW Sydney (February 2024 to Present)
+
+Mechanics, mathematical modelling, engineering systems and design.
+
+- Multidisciplinary engineering design and testing projects.
+
+Technologies and skills: Double Degree, Engineering Principles, Mathematics, Systems Design, Technical Analysis, Dean's Honours List
+
+### Bachelor of Computer Science (Security)
+
+UNSW Sydney (February 2024 to Present)
+
+Software development, computing systems and security engineering.
+
+- Coursework in data structures, algorithms, hardware abstraction and secure system design.
+- Practical programming assignments and team projects.
+
+Technologies and skills: Double Degree, Software Development, Data Structures, Algorithms, Security, Computer Systems, Dean's Honours List
+
+### Higher School Certificate (NSW)
+
+Albury High School (January 2018 to December 2023)
+
+Graduated on the HSC Distinguished Achievers List.
+
+- Mathematics Advanced, Mathematics Extension, Engineering Studies, Software Design & Development, Physics, Chemistry and English Advanced.
+
+Technologies and skills: Mathematics, Software Design, Physics, Chemistry, Engineering, Software, English
+
+### OWR Software Subcommittee Member
+
+UNSW BLUEsat (November 2026 to Present)
+
+Software development for the OWR rover.
+
+Technologies and skills: Rust, ROS, STM32
+
+### Freerooms Web Director
+
+UNSW Software Development Society (DevSoc) (November 2025 to December 2026)
+
+Led development of the Freerooms web application for UNSW students.
+
+- Directed full-stack design and architecture.
+- Built and integrated room availability APIs.
+- Worked with other teams on the roadmap and reviewed code contributions.
+
+Technologies and skills: React, Next.js, TypeScript, Node.js, Express, Leadership
+
+### Clash Royale Events Subcommittee Member
+
+UNSW Clash Royale Society (January 2026 to May 2026)
+
+Co-organised monthly Clash Royale tournaments for UNSW students.
+
+- Managed tournament brackets and scoring and collaborated with other student groups.
+
+Technologies and skills: Events Management, Community Engagement, Teamwork
+
+### Freerooms Subcommittee Member
+
+UNSW Software Development Society (DevSoc) (September 2025 to December 2025)
+
+Contributed to development and maintenance of Freerooms.
+
+- Built a website scraper to discover new study spaces on campus.
+- Worked with the team on feature planning, code reviews and backend API integration.
+
+Technologies and skills: React, Next.js, TypeScript, Open Source, Team Collaboration
+
+### DevSoc Software Development Training Program Trainee
+
+UNSW Software Development Society (DevSoc) (May 2025 to August 2025)
+
+Completed DevSoc’s software development training program.
+
+- Practised Git, code review, TypeScript, React and Express.
+- Built When2Eat, a group decision-making web app for where and when to eat.
+
+Technologies and skills: React, TypeScript, Git, Teamwork, Agile
+
+### eReuse Volunteer
+
+Arc - UNSW Student Life (August 2024 to December 2024)
+
+Tested and refurbished donated hardware with eReuse.
+
+- Helped promote the initiative within the student community.
+
+Technologies and skills: Technology, leadership, Hardware, Teamwork
+
+### Optiver FutureFocus Program
+
+Optiver (May 2026)
+
+A technical program covering options trading, market making and low-latency systems.
+
+- Explored FPGAs, automated traders and exchange infrastructure.
+- Built burst control for a simulated trading system.
+- Implemented an end-to-end exchange system in Python with a partner over two days, including TCP communication, authentication, order and information books, risk and exchange logic.
+- Considered race conditions and designed exchange actions for worst-case O(log n), with most operations O(1).
+- Solved trading, probability and decision-making problems.
+
+Technologies and skills: Trading, Systems Design, Python, Data Structures, Low Latency, Quantitative Finance
+
+### Faculty of Engineering Dean's Honours List
+
+UNSW Sydney (2024 to 2025)
+
+Recognised in 2024 and 2025.
+
+Technologies and skills: Academic Achievement, Engineering, Dean's Honours List, UNSW
+
+## Technologies and skills
+
+- Languages: Python, TypeScript, JavaScript, Java, C, C++, Rust, SQL, Verilog, Pascal, HTML, CSS
+- Frameworks & Libraries: React, Next.js, FastAPI, OpenCV, YOLO, MediaPipe, Preact, Node.js, Express, Vite, Bun, GStreamer, Plasmo, Tkinter, REST APIs, GraphQL, ROS
+- Cybersecurity: Burp Suite, Web Security Testing, Capture The Flag (CTF), HTTP Protocol Analysis, Authentication Systems, Reverse Engineering
+- Tools & Systems: Git, GitHub, Linux, Docker, Docker Compose, Proxmox VE, TrueNAS, NFS, GitLab CI/CD, GitLab Runner, PostgreSQL, MinIO, Cloudflare Tunnel, Tailscale, Locust, Nginx, systemd, CI/CD, Jest, MQTT, Mosquitto, Node-RED, Raspberry Pi, Arduino, PlatformIO, ESP32, STM32, KiCad, PCB Design, FPGA Development, Vivado, Digital Logic Design, TCP Networking, Ethernet, USB Serial, OSC, QLab, Hardware Debugging, Soldering
+
+## Courses
+
+See https://ryan.yensch.com/courses for the course records.
+
+- [COMP1511 Programming Fundamentals](https://www.handbook.unsw.edu.au/undergraduate/courses/current/COMP1511) (2024, Term 1): Foundational programming in C covering memory management, pointers, modular design, debugging, and algorithmic thinking.
+- [MATH1131 Mathematics 1A](https://www.handbook.unsw.edu.au/undergraduate/courses/current/MATH1131) (2024, Term 1): Calculus, linear algebra, and mathematical modelling.
+- [PHYS1121 Physics 1A](https://www.handbook.unsw.edu.au/undergraduate/courses/current/PHYS1121) (2024, Term 1): Mechanics, electromagnetism, and experimental physics.
+- [MATH1231 Mathematics 1B](https://www.handbook.unsw.edu.au/undergraduate/courses/current/MATH1231) (2024, Term 2): Multivariable calculus, differential equations, and advanced linear algebra.
+- [ENGG1300 Engineering Mechanics](https://www.handbook.unsw.edu.au/undergraduate/courses/current/ENGG1300) (2024, Term 2): Statics and dynamics of engineering systems.
+- [COMP1531 Software Engineering Fundamentals](https://www.handbook.unsw.edu.au/undergraduate/courses/current/COMP1531) (2024, Term 2): Team-based software development using Git, CI/CD, REST APIs, automated testing and agile workflows.
+- [DESN1000 Engineering Design](https://www.handbook.unsw.edu.au/undergraduate/courses/current/DESN1000) (2024, Term 3): Project-based engineering design with stakeholder requirements, prototyping, and iterative development.
+- [ELEC1111 Electrical Circuit Fundamentals](https://www.handbook.unsw.edu.au/undergraduate/courses/current/ELEC1111) (2024, Term 3): Circuit analysis, signal behaviour, and electronic systems modelling.
+- [COMP1521 Computer Systems Fundamentals](https://www.handbook.unsw.edu.au/undergraduate/courses/current/COMP1521) (2024, Term 3): Low-level systems programming, assembly, memory management, and concurrency.
+- [MATH2018 Engineering Mathematics 2D](https://www.handbook.unsw.edu.au/undergraduate/courses/current/MATH2018) (2025, Term 1): Advanced differential equations, transforms, and applied mathematical modelling.
+- [ELEC2141 Digital Circuit Design](https://www.handbook.unsw.edu.au/undergraduate/courses/current/ELEC2141) (2025, Term 1): RTL design, finite state machines, FPGA implementation, and timing analysis.
+- [COMP2521 Data Structures and Algorithms](https://www.handbook.unsw.edu.au/undergraduate/courses/current/COMP2521) (2025, Term 1): Complexity analysis, advanced data structures, graph algorithms, and optimisation.
+- [COMP2511 Object-Oriented Design & Programming](https://www.handbook.unsw.edu.au/undergraduate/courses/current/COMP2511) (2025, Term 2): Object-oriented architecture, design patterns, testing, and maintainable software design.
+- [COMP6841 Extended Security Engineering and Cyber Security](https://www.handbook.unsw.edu.au/undergraduate/courses/current/COMP6841) (2025, Term 2): Applied cryptography, authentication protocols, threat modelling, and security engineering.
+- [MMAN2300 Engineering Mechanics 2](https://www.handbook.unsw.edu.au/undergraduate/courses/current/MMAN2300) (2025, Term 2): Dynamics and advanced mechanical system modelling.
+- [MATH2089 Numerical Methods and Statistics](https://www.handbook.unsw.edu.au/undergraduate/courses/current/MATH2089) (2025, Term 3): Numerical optimisation, statistical modelling, and computational methods.
+- [MTRN2500 Computing for Mechatronic Engineers](https://www.handbook.unsw.edu.au/undergraduate/courses/current/MTRN2500) (2025, Term 3): Embedded systems programming, real-time control, sensors, actuators and microcontrollers.
+- [MMAN1130 Design and Manufacturing](https://www.handbook.unsw.edu.au/undergraduate/courses/current/MMAN1130) (2025, Term 3): Engineering design processes, manufacturing methods, and CAD-based prototyping.
+- [COMP6443 Web Application Security and Testing](https://www.handbook.unsw.edu.au/undergraduate/courses/current/COMP6443) (2026, Term 1): Advanced web security, penetration testing, and exploit development.
+- [ENGG2400 Mechanics of Solids 1](https://www.handbook.unsw.edu.au/undergraduate/courses/current/ENGG2400) (2026, Term 1): Stress analysis, material behaviour, and structural modelling.
+- [MTRN3210 Feedback Control Systems](https://www.handbook.unsw.edu.au/undergraduate/courses/current/MTRN3210) (2026, Term 1): Control theory, stability analysis, controller design, mathematical modelling and simulation.
+- [COMP3121 Algorithm Design and Analysis](https://www.handbook.unsw.edu.au/undergraduate/courses/current/COMP3121) (2026, Term 2): Complexity analysis, graph algorithms, dynamic programming and greedy methods.
+- [MTRN3100 Robot Design](https://www.handbook.unsw.edu.au/undergraduate/courses/current/MTRN3100) (2026, Term 2): Robotic system design, embedded systems, sensing, actuation and autonomous behaviour.
+- [COMP3331 Computer Networks and Applications](https://www.handbook.unsw.edu.au/undergraduate/courses/current/COMP3331) (2026, Term 2): Network protocols, Internet architecture, transport, routing, congestion control and network programming.
+- [DESN2000 Engineering Design and Professional Practice](https://www.handbook.unsw.edu.au/undergraduate/courses/current/DESN2000) (2026, Term 3): Project-based engineering design and professional practice, applying technical knowledge through teamwork, prototyping, project planning, communication, and design evaluation.
+- [COMP3900 Computer Science Project](https://www.handbook.unsw.edu.au/undergraduate/courses/current/COMP3900) (2026, Term 3): A team software project applying computer science knowledge across requirements, architecture, implementation, testing, collaboration, and project delivery.
+- [MTRN3500 Computing Applications in Mechatronics Systems](https://www.handbook.unsw.edu.au/undergraduate/courses/current/MTRN3500) (2026, Term 3): C++ software for vehicle simulation and control, integrating mechatronic systems, networking, sensing, control, and real-time application development.

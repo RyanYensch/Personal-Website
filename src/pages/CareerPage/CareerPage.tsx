@@ -1,127 +1,54 @@
-import type { JSX } from "react";
+import { Link } from "react-router-dom";
 import type { Career, CareerCategory } from "../../types/career";
-import GlassCard from "../../components/GlassCard/GlassCard";
 import { Careers } from "../../content/careers/careers";
 import "./CareerPage.css";
 
-const SECTION_ORDER: CareerCategory[] = [
-    "work",
-    "education",
-    "leadership",
-    "professional",
-    "awards",
+const sections: { category: CareerCategory; title: string }[] = [
+    { category: "work", title: "Work experience" },
+    { category: "education", title: "Education" },
+    { category: "leadership", title: "Leadership & community" },
+    { category: "professional", title: "Professional development" },
+    { category: "awards", title: "Awards & achievements" },
 ];
 
-const SECTION_TITLES: Record<CareerCategory, string> = {
-    work: "Work Experience",
-    education: "Education",
-    leadership: "Leadership & Community",
-    professional: "Professional Development",
-    awards: "Awards & Achievements",
-};
-
 export default function CareerPage() {
-    const grouped = groupByCategory(Careers);
-
     return (
         <div className="careerpage">
-            <h1>Career</h1>
-
-            <div className="career-sections">
-                {SECTION_ORDER.map((cat) => {
-                    const items = grouped[cat];
-                    if (!items || items.length === 0) return null;
-
-                    return (
-                        <GlassCard key={cat} className="career-section">
-                            <div className="career-section-header">
-                                <h2 className="career-section-title">{SECTION_TITLES[cat]}</h2>
-                            </div>
-
-                            <div className="career-section-list">
-                                {items.map((c) => (
-                                    <div key={`${cat}-${c.title}`}>{getCareerCard(c)}</div>
-                                ))}
-                            </div>
-                        </GlassCard>
-                    );
-                })}
-            </div>
+            <header className="page-heading"><h1>Career</h1></header>
+            <nav className="career-index" aria-label="Career sections">
+                {sections.filter(({ category }) => Careers.some((item) => item.category === category)).map(({ category, title }) => <Link to={`#${category}`} key={category} preventScrollReset>{title}</Link>)}
+            </nav>
+            {sections.map(({ category, title }) => {
+                const items = Careers.filter((item) => item.category === category);
+                if (!items.length) return null;
+                return (
+                    <section key={category} id={category} className="career-section" aria-labelledby={`${category}-heading`}>
+                        <h2 id={`${category}-heading`}>{title}</h2>
+                        <div className="career-list">{items.map((career) => <CareerCard key={`${career.title}-${career.employer}-${career.start}`} career={career} />)}</div>
+                    </section>
+                );
+            })}
         </div>
     );
 }
 
-function groupByCategory(items: Career[]): Record<CareerCategory, Career[]> {
-    const out: Record<CareerCategory, Career[]> = {
-        work: [],
-        education: [],
-        leadership: [],
-        professional: [],
-        awards: [],
-    };
-
-    for (const item of items) {
-        out[item.category].push(item);
-    }
-
-    return out;
-}
-
-function getCareerCard(career: Career): JSX.Element {
+function CareerCard({ career }: { career: Career }) {
+    const links = [
+        { label: "Official listing", url: career.links?.official },
+        { label: "Certificate", url: career.links?.certificate },
+        { label: "Related link", url: career.links?.related },
+    ];
     return (
-        <GlassCard className="career">
-            <div className="career-headers">
-                <div className="career-headers-top">
-                    <div className="career-headers-titleinfo">
-                        <img
-                            src={career.coverImage}
-                            className="career-img"
-                            alt={`${career.title} logo`}
-                        />
-                        <h2 className="project-title">{career.title}</h2>
-                    </div>
-
-                    <div className="career-headers-info">
-                        <GlassCard className="career-employer">{career.employer}</GlassCard>
-                        <GlassCard className="career-dates">
-                            {career.start} - {career.end}
-                        </GlassCard>
-                    </div>
-                </div>
-
-                <div className="career-tags">
-                    {career.tags.map((tag) => (
-                        <GlassCard key={tag} className="career-tag">
-                            {tag}
-                        </GlassCard>
-                    ))}
-                </div>
-
-                <p className="career-summary">{career.summary}</p>
-
-                <div className="career-points">
-                    {career.points.map((point) => (
-                        <GlassCard key={point} className="career-point">
-                            {point}
-                        </GlassCard>
-                    ))}
-                </div>
-
-                {career.links && (
-                    <div className="career-links">
-                        {career.links.official && (
-                            <a
-                                href={career.links.official}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="career-link"
-                            >
-                                Official listing
-                            </a>
-                        )}
-                    </div>
-                )}
+        <article className="career-entry">
+            <div className={`career-header${career.coverImage ? "" : " career-header-no-image"}`}>
+                {career.coverImage && <img src={career.coverImage} alt="" className="career-img" width={48} height={48} loading="lazy" decoding="async" />}
+                <div className="career-title"><h3>{career.title}</h3><p>{career.employer}</p></div>
+                <p className="career-dates">{career.start === career.end ? career.start : `${career.start} to ${career.end}`}</p>
             </div>
-        </GlassCard>
+            <p className="career-summary">{career.summary}</p>
+            {career.points.length > 0 && <ul className="career-points">{career.points.map((point) => <li key={point}>{point}</li>)}</ul>}
+            <div className="tag-list">{career.tags.map((tag) => <span key={tag} className="tag">{tag}</span>)}</div>
+            {links.some(({ url }) => url) && <div className="career-links">{links.map(({ label, url }) => url && <a key={label} href={url} target="_blank" rel="noreferrer">{label}</a>)}</div>}
+        </article>
     );
 }

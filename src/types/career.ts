@@ -11,7 +11,7 @@ export type Career = {
     start: string;
     end: string;
     summary: string;
-    coverImage: string;
+    coverImage?: string;
     tags: string[];
     points: string[];
     category: CareerCategory;
