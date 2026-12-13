@@ -147,6 +147,11 @@
         grid-row: 1;
         width: 88px;
     }
+    .hero-actions > a, .home-section-heading > a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
     .skills-grid {
         grid-template-columns: 1fr;
     }

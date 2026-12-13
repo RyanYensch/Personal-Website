@@ -18,6 +18,10 @@ export default defineConfig({
         trace: "retain-on-failure",
         launchOptions: executablePath ? { executablePath } : {},
     },
+    projects: [
+        { name: "chromium" },
+        { name: "webkit-mobile", testMatch: "**/mobile.spec.mjs", use: { browserName: "webkit", launchOptions: {} } },
+    ],
     webServer: {
         command: "npm run preview -- --ip 127.0.0.1 --port 8787",
         url: baseURL,

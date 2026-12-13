@@ -27,13 +27,17 @@
 
 .course-carousel {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-3);
     text-align: center;
 }
 
 /* Clip only the decorative side previews, never the whole page or active text. */
 .course-stage-clip {
+    min-width: 0;
+    overflow: hidden; /* Fallback for older Safari. */
     overflow: clip;
+    touch-action: pan-y pinch-zoom;
     padding: var(--space-4) 0;
 }
 
@@ -72,8 +76,9 @@
     pointer-events: auto;
 }
 
-.course-stage.is-dragging {
+.course-stage-clip.is-dragging {
     cursor: grabbing;
+    -webkit-user-select: none;
     user-select: none;
 }
 
@@ -104,6 +109,9 @@
 .course-card a {
     align-self: flex-start;
     margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 }
 
 .course-controls {
@@ -125,10 +133,12 @@
 
 @media (max-width: 600px) {
     .course-stage {
+        width: min(calc(100% - 16px), 420px);
         --slide-spacing: 85%;
         --slide-depth: -150px;
     }
     .course-controls {
+        flex-wrap: wrap;
         gap: var(--space-2);
     }
 }
