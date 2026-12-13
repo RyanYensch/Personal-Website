@@ -31,6 +31,6 @@ jobs:
       - run: npm run lint
       - run: npm run check:discovery
       - run: npm test
-      - run: npx --no-install playwright install --with-deps chromium
+      - run: npx --no-install playwright install --with-deps chromium webkit
       - name: Build and test production preview
         run: npm run test:e2e

@@ -25,7 +25,8 @@
     color: var(--text);
     text-decoration: none;
     font-weight: 650;
-    white-space: nowrap;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .navbar-logo {
@@ -60,6 +61,7 @@
     display: none;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
     min-width: 44px;
     min-height: 44px;
     color: var(--text);
@@ -82,8 +84,10 @@
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: var(--radius);
+        max-height: calc(100vh - var(--navbar-height) - var(--space-4));
         max-height: calc(100dvh - var(--navbar-height) - var(--space-4));
         overflow-y: auto;
+        overscroll-behavior-y: contain;
     }
     .navbar-links.open {
         display: grid;

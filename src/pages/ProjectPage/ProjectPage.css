@@ -31,6 +31,10 @@
     min-width: 0;
 }
 
+.project-info > h1, .project-info > h2 {
+    min-width: 0;
+}
+
 .project-img {
     flex: 0 0 auto;
     width: 56px;
@@ -51,6 +55,7 @@
 }
 
 .clear-search {
+    min-height: 44px;
     justify-self: start;
     padding: var(--space-2) var(--space-4);
     background: var(--surface);
@@ -62,5 +67,15 @@
 @media (max-width: 720px) {
     .project-grid {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 400px) {
+    .project-img {
+        width: 44px;
+        height: 44px;
+    }
+    .project-img-wide {
+        width: 64px;
     }
 }

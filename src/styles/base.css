@@ -3,6 +3,8 @@
 }
 
 html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     scrollbar-gutter: stable;
     scroll-padding-top: calc(var(--navbar-height) + var(--space-4));
 }
@@ -159,6 +161,9 @@ p {
     }
     .card {
         padding: var(--space-4);
+    }
+    .field {
+        font-size: max(1rem, 16px);
     }
 }
 

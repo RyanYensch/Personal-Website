@@ -140,3 +140,20 @@ The production Content Security Policy permits same-origin scripts, styles, imag
 - Review career and project descriptions for public suitability. The text export does not duplicate course marks, grades or the contact email, but these are still public in the website and its assets. Do not publish private infrastructure details or puzzle solutions.
 - Check `npx wrangler whoami` and `npx wrangler deployments list` before `npm run deploy`. Check deployed canonical HTML, headers, sitemap, text exports, NFC alias and HTTP 404 responses after deployment. Roll back if the release fails.
 - Submit the sitemap in Google Search Console and validate the homepage with Google's Rich Results Test. These require the deployed website or access to the site's verified Search Console property. Add project screenshots and per-project preview images when ready.
+
+### Mobile regression checks
+
+The browser suite checks Chromium plus WebKit (the browser engine used by Safari).
+Install both Playwright browsers before running the full suite:
+
+```sh
+npx playwright install chromium webkit
+npm run test:e2e
+```
+
+If WebKit cannot run on your Linux distribution, run Chromium locally with
+`npm run test:e2e -- --project=chromium`. CI installs both browser engines.
+The Chromium touch-input regression uses CDP to send horizontal finger swipes;
+WebKit checks responsive layouts, taps, year filters and course card navigation.
+Test real finger swipes and pinch zoom on an iPhone as well, since desktop WebKit
+emulation does not replace a physical iOS device.

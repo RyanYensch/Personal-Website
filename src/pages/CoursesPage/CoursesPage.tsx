@@ -1,15 +1,14 @@
-import { useRef, useState } from "react";
-import type { CSSProperties, KeyboardEvent, MouseEvent, PointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { CSSProperties, KeyboardEvent } from "react";
 import { courses } from "../../content/courses/courses";
 import type { Course } from "../../types/courses";
-import { circularOffset, gestureAxis, swipeStep, wrapIndex } from "./carousel";
+import { circularOffset, wrapIndex } from "./carousel";
+import { bindCarouselGestures } from "./carouselGestures";
 import { courseKey, courseYears, coursesForYear } from "./courseData";
 import "./CoursesPage.css";
 
 // Original 3D design credit: https://codesandbox.io/p/sandbox/react-carousel-3d-9x3wt
 const years = courseYears(courses);
-
-type Gesture = { id: number; x: number; y: number; axis: ReturnType<typeof gestureAxis> };
 
 export default function CoursesPage() {
     const [year, setYear] = useState<number | null>(null);
@@ -31,51 +30,15 @@ export default function CoursesPage() {
 
 function CourseCarousel({ items }: { items: Course[] }) {
     const [active, setActive] = useState(0);
-    const [dragging, setDragging] = useState(false);
-    const gesture = useRef<Gesture | null>(null);
-    const suppressClick = useRef(false);
+    const stageRef = useRef<HTMLDivElement>(null);
     const count = items.length;
     const move = (step: number) => setActive((index) => wrapIndex(index + step, count));
 
-    const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-        if (!event.isPrimary || event.button !== 0) return;
-        suppressClick.current = false;
-        if (count < 2 || (event.target as HTMLElement).closest("a, button")) return;
-        gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY, axis: null };
-    };
-
-    const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
-        const start = gesture.current;
-        if (!start || start.id !== event.pointerId || start.axis) return;
-        start.axis = gestureAxis(event.clientX - start.x, event.clientY - start.y);
-        if (start.axis === "horizontal") {
-            event.currentTarget.setPointerCapture(event.pointerId);
-            suppressClick.current = true;
-            setDragging(true);
-            if (event.pointerType === "mouse") window.getSelection()?.removeAllRanges();
-        }
-    };
-
-    const clearGesture = (event: PointerEvent<HTMLDivElement>) => {
-        if (gesture.current?.id !== event.pointerId) return;
-        gesture.current = null;
-        setDragging(false);
-    };
-
-    const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
-        const start = gesture.current;
-        if (!start || start.id !== event.pointerId) return;
-        clearGesture(event);
-        if (start.axis === "horizontal") move(swipeStep(event.clientX - start.x, event.clientY - start.y));
-    };
-
-    const onClickCapture = (event: MouseEvent<HTMLDivElement>) => {
-        if (suppressClick.current && event.detail !== 0) {
-            event.preventDefault();
-            event.stopPropagation();
-        }
-        suppressClick.current = false;
-    };
+    useEffect(() => {
+        const stage = stageRef.current;
+        if (!stage || count < 2) return;
+        return bindCarouselGestures(stage, (step) => setActive((index) => wrapIndex(index + step, count)));
+    }, [count]);
 
     const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
         if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
@@ -91,12 +54,8 @@ function CourseCarousel({ items }: { items: Course[] }) {
             <span className="visually-hidden" role="status" aria-atomic="true">
                 {items[active].code}: {items[active].name}
             </span>
-            <div className="course-stage-clip">
-                <div className={`course-stage${dragging ? " is-dragging" : ""}`}
-                    onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp}
-                    onPointerCancel={clearGesture} onLostPointerCapture={clearGesture}
-                    onPointerLeave={(event) => { if (!event.currentTarget.hasPointerCapture(event.pointerId)) clearGesture(event); }}
-                    onClickCapture={onClickCapture}>
+            <div className="course-stage-clip" ref={stageRef}>
+                <div className="course-stage">
                     {items.map((course, index) => {
                         const offset = circularOffset(index, active, count);
                         const position = Math.max(-2, Math.min(2, offset));

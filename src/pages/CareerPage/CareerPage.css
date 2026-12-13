@@ -75,6 +75,14 @@
 }
 
 @media (max-width: 720px) {
+    .career-index, .career-links {
+        gap: var(--space-1) var(--space-4);
+    }
+    .career-index a, .career-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
     .career-header {
         grid-template-columns: 48px minmax(0, 1fr);
     }
